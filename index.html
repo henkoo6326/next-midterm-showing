@@ -248,5 +248,9 @@ const fz=()=>{const c=innerHeight/2;let best=null,bd=1e9;fqs.forEach(f=>{const b
 addEventListener('scroll',fz,{passive:true});fz();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 </script>
+<script>
+// 첫 화면이 다 뜬 뒤 남은 lazy 이미지를 페이지 순서대로 넷씩 미리 받음 (느린 망에서 목업이 비어 보이지 않게)
+addEventListener('load',()=>{const q=[...document.querySelectorAll('img[loading="lazy"]')].filter(i=>!i.complete);let n=0;const go=()=>{while(n<4&&q.length){const i=q.shift();if(i.complete)continue;n++;const d=()=>{n--;go()};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});i.loading='eager'}};setTimeout(go,300)});
+</script>
 </body>
 </html>
