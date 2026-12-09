@@ -470,3 +470,11 @@ em{font-style:normal}
 /* 12-09 03 머리 카피 굵기 600 → 500 (이 글자만 담은 부분 집합, 다른 글엔 안 번지게 이름 따로) */
 @font-face{font-family:'Wanted Sans M';src:url(media/fonts/v-500h.woff2) format('woff2');font-weight:500;font-display:swap}
 .gp .gh h3{font-family:'Wanted Sans M','Wanted Sans',system-ui,sans-serif;font-weight:500}
+/* 12-09 맨 위로 단추 : 직진 화살(11 모티프) 그대로, 평평한 판, 노랑 안 씀 */
+.totop{position:fixed;right:var(--m);bottom:var(--m);z-index:30;display:grid;place-items:center;width:48px;height:48px;border-radius:6px;background:#27282A;box-shadow:inset 0 0 0 1px #34363A;color:var(--tx);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s,background-color .15s ease}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s,background-color .15s ease}
+.totop svg{width:22px;height:22px;fill:currentColor}
+.totop:hover{background:#313236}
+.totop:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+@media (max-width:600px){.totop{width:44px;height:44px}.totop svg{width:20px;height:20px}}
+@media (prefers-reduced-motion:reduce){.totop,.totop.on{transition:none}}

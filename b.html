@@ -248,6 +248,11 @@ const fz=()=>{const c=innerHeight/2;let best=null,bd=1e9;fqs.forEach(f=>{const b
 addEventListener('scroll',fz,{passive:true});fz();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 </script>
+<a class="totop" href="#top" aria-label="맨 위로"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35.586 21.078L38.414 18.25L24 3.836L9.586 18.25L12.414 21.078L17.399 16.094A2.695 2.695 0 0 1 22 18L22 44.164L26 44.164L26 11.493Z"/></svg></a>
+<script>
+// 맨 위로: 한 화면 넘게 내려오면 보임
+(()=>{const b=document.querySelector('.totop');const f=()=>b.classList.toggle('on',scrollY>innerHeight);addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});b.blur()})})();
+</script>
 <script>
 // 첫 화면이 다 뜬 뒤 남은 lazy 이미지를 페이지 순서대로 넷씩 미리 받음 (느린 망에서 목업이 비어 보이지 않게)
 addEventListener('load',()=>{const q=[...document.querySelectorAll('img[loading="lazy"]')].filter(i=>!i.complete);let n=0;const go=()=>{while(n<4&&q.length){const i=q.shift();if(i.complete)continue;n++;const d=()=>{n--;go()};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});i.loading='eager'}};setTimeout(go,300)});
