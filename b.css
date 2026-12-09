@@ -457,3 +457,6 @@ em{font-style:normal}
 .vst button.on i{width:24px}
 #ai .vst{justify-content:flex-end}
 #ai .vdesc{text-align:right}
+
+/* 12-09 위 줄 가운데 글(히어로 제목과 겹침) 뺌 → 해는 오른쪽 자리 그대로 */
+.bar .yr{grid-column:3}
