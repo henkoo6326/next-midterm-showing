@@ -467,3 +467,6 @@ em{font-style:normal}
 .stp.g3 button .l{margin:0;font-size:16px;line-height:1.6;color:var(--sub);font-variant-numeric:tabular-nums}
 @media (max-width:600px){.stp.g3 button{column-gap:6px}.stp.g3 button .l{font-size:14px}}
 @media (max-width:600px){.stp.g3{grid-template-columns:1fr;row-gap:16px}}
+/* 12-09 03 머리 카피 굵기 600 → 500 (이 글자만 담은 부분 집합, 다른 글엔 안 번지게 이름 따로) */
+@font-face{font-family:'Wanted Sans M';src:url(media/fonts/v-500h.woff2) format('woff2');font-weight:500;font-display:swap}
+.gp .gh h3{font-family:'Wanted Sans M','Wanted Sans',system-ui,sans-serif;font-weight:500}
