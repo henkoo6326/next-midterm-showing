@@ -1,0 +1,6 @@
+/* B 처음 판: 앱 카드 컨셉(hero/index.html)을 본문 폭 16:9 판으로 — 12-09 */
+.hero.hero-app{position:relative;height:auto;aspect-ratio:16/9;background:#131313;overflow:hidden}
+.hero-app iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (max-width:600px){
+ .hero.hero-app{aspect-ratio:4/5}   /* 안 페이지가 좁은 틀을 알아채고 카드 쪽만 보여 줌 */
+}

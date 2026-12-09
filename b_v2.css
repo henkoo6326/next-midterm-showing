@@ -1,0 +1,202 @@
+/* 시안 B 판으로 보여 주기 — 디파이 식. 어두운 회색 하나 + 판. 글 크기 셋: 24 · 15 · 12 (판 안 글자는 그림으로 봄) */
+:root{--m:40px;--gap:16px;--bg:#131313;--bd:#1D1E1F;--tx:#E9E9E9;--sub:#8E8E8E;--stone:#E3E1DD}
+body{background:var(--bg);color:var(--tx);font-size:15px;line-height:1.75}
+.w{max-width:1440px;margin-left:auto;margin-right:auto;padding-left:var(--m);padding-right:var(--m)}
+h1,h2{font-size:24px;line-height:1.4;font-weight:400;letter-spacing:-.02em}
+dt,.bar,.tl [role=tab],.aisc [role=tab],.band em,.sw span{font-size:12px;line-height:1.5}
+em{font-style:normal}
+
+.bar{position:absolute;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px var(--m);color:var(--tx)}
+.bar .logo{width:72px}
+.bar .yr{justify-self:end;color:var(--sub)}
+
+/* 처음 */
+.top{padding-top:150px}
+.ttl{text-align:center;padding:0 var(--m) 64px}
+.hero{width:100%;height:min(100vh,62vw);object-fit:cover;object-position:50% 55%}
+.info{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding-top:120px}
+.lede{grid-column:1/7;color:var(--tx)}
+.info dl{grid-column:8/13;display:grid;row-gap:18px}
+.info dt{color:var(--sub)}
+
+/* 장 */
+.ch{padding-top:240px}
+.sh{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);margin-bottom:80px}
+.sh h2{grid-column:1/5}
+.sh p{grid-column:7/12;color:#B3B3B3}
+.bd{display:block;background:var(--bd);overflow:hidden;margin-top:var(--gap)}
+.g2>.bd,.g3>.bd{margin-top:0}
+.bd>img,.bd>video{display:block;width:100%}
+.g2,.g3{display:grid;gap:var(--gap);margin-top:var(--gap)}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2 .bd{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.g2 .bd>img{width:100%}
+.bd>img.cv{width:100%;height:100%;object-fit:cover}
+.blk{background:#000}
+.stone{background:var(--stone)}
+.pa{background:#F2F2F2;color:var(--ink)}
+.ink{background:var(--bd)}
+
+/* 말 판 */
+.g2 .qt{aspect-ratio:5/4}
+.qt{padding:64px;align-items:flex-end!important;justify-content:flex-start!important}
+.qt p{font-size:44px;line-height:1.3;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.lines{margin-top:56px}
+.lines p{color:#B3B3B3;padding-top:16px;border-top:1px solid #3A3A3A}
+
+/* 막힘 띠 */
+.band{background:#F2F2F2;color:var(--ink);padding:96px 56px 80px}
+.band ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;padding-top:48px}
+.band ol::before{content:'';position:absolute;left:0;right:0;top:5px;height:2px;background:var(--ink)}
+.band li{position:relative;display:flex;flex-direction:column;gap:14px}
+.band i{position:absolute;top:-48px;left:0;width:12px;height:12px;border-radius:50%;background:var(--fail)}
+.band b{font-size:24px;line-height:1.4;font-weight:600}
+.band span{color:#5E5E5E}
+.band em{color:var(--ink);margin-top:auto;padding-top:8px}
+
+/* 숫자 · 세 화면 */
+.num{aspect-ratio:1/1;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.num b{font-size:96px;line-height:1;font-weight:600;letter-spacing:-.04em}
+.num span{color:#B3B3B3}
+.roles .bd{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.roles .bd>img{width:100%}
+.roles .bd>img.ph{width:auto;height:82%;border-radius:22px}
+
+/* 휴대폰 탭 */
+.tbd{padding:28px 40px 56px;display:flex;flex-direction:column;align-items:center}
+.tl{display:flex;gap:4px;margin-bottom:28px}
+.tl [role=tab]{padding:8px 14px;border-radius:6px;color:#6B6B6B}
+.tl [role=tab]:hover{color:var(--ink)}
+.tl [role=tab][aria-selected=true]{background:var(--ink);color:#fff}
+.tbd .hwrap{width:100%;display:flex;justify-content:center}
+.tbd .hstage{width:min(100%,calc(78vh * var(--ar,0.8)))}
+
+/* AI */
+.aiv{position:relative}
+.aiv .cv{width:100%;aspect-ratio:16/9;object-fit:cover}
+.aisc{display:flex;gap:4px;padding:16px 24px 20px}
+.aisc [role=tab]{padding:6px 12px;border-radius:6px;color:#aaa}
+.aisc [role=tab][aria-selected=true]{background:#F2F2F2;color:var(--ink)}
+
+/* 시스템 */
+.sw{display:grid;grid-template-columns:repeat(5,1fr);background:none}
+.sw span{background:var(--c);aspect-ratio:1/1.3;display:flex;align-items:flex-end;padding:20px;color:#F2F2F2}
+.sw span:nth-child(1),.sw span:nth-child(4){color:var(--ink)}
+.spec{padding:72px 64px;display:flex;align-items:baseline;justify-content:space-between;gap:40px}
+.spec .s1{font-size:240px;line-height:.9;font-weight:600;letter-spacing:-.05em}
+.spec .s1 small{font-size:64px;letter-spacing:0;margin-left:10px}
+.spec .s2{font-size:44px;line-height:1.3;font-weight:600}
+.ct{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:12%}
+.ct>img{width:100%;height:100%;object-fit:contain}
+
+/* 끝 */
+
+.foot{padding-top:240px;padding-bottom:80px;display:flex;justify-content:space-between;align-items:flex-end}
+.foot .logo{width:200px;color:var(--tx)}
+.foot dl{display:flex;gap:56px}
+.foot dt{color:var(--sub)}
+
+@media (max-width:1024px){
+ :root{--m:20px}
+ .lede,.info dl,.sh h2,.sh p{grid-column:1/13}
+ .info dl,.sh p{margin-top:24px}
+ .ch{padding-top:140px}.sh{margin-bottom:40px}
+ .g3,.band ol{grid-template-columns:1fr 1fr}
+ .qt{padding:32px}.qt p{font-size:28px}
+ .num b{font-size:56px}.num{padding:24px}
+ .spec{flex-direction:column}.spec .s1{font-size:120px}.spec .s2{font-size:28px}
+ .sw{grid-template-columns:repeat(3,1fr)}
+ .tl{flex-wrap:wrap;justify-content:center}.tbd{padding:20px 16px 32px}
+ .band{padding:48px 24px}
+}
+@media (max-width:600px){.band ol{padding-top:0}.band ol::before{display:none}.band i{position:static;display:inline-block;margin-bottom:-6px}
+.g2,.g3,.band ol{grid-template-columns:1fr}.foot{flex-direction:column;align-items:flex-start;gap:32px}.bar p:not(.yr){display:none}}
+
+/* ── 12-09 기획 장 그래픽 (Plus X 기획 장 기법) ── */
+/* 말 벽 — 에어프레미아 08 식: 흐린 글 속 강조 낱말이 스크롤에 따라 켜짐 */
+.wall{padding:88px 72px 96px}
+.wall p{font-size:clamp(28px,3.1vw,44px);line-height:1.5;font-weight:600;letter-spacing:-.03em;color:#3A3B3D}
+.wall .hi{color:#3A3B3D;transition:color .5s ease;background:linear-gradient(currentColor,currentColor) 0 92%/0 2px no-repeat;transition:color .5s,background-size .6s}
+.wall .hi.on{color:#F2F2F2;background-size:100% 2px}
+/* 점 500개 — 아본 08 비율 막대를 점으로 */
+.stat{display:grid;grid-template-columns:4fr 7fr;gap:56px;padding:72px;align-items:center}
+.sx{display:flex;flex-direction:column;gap:56px}
+.sx b{display:block;font-size:88px;line-height:1;font-weight:600;letter-spacing:-.04em}
+.sx b small{font-size:28px;color:#6E6E6E;letter-spacing:0;margin-left:6px}
+.sx span{display:block;color:#B3B3B3;margin-top:12px}
+.d17{display:flex;gap:6px;margin-top:16px}
+.d17 em{width:10px;height:10px;border-radius:50%;background:#F2F2F2}
+.dm{width:100%}
+.dm circle{fill:#2A2B2D;transition:fill .3s ease}
+.in .dm circle.on{fill:#9A9A9A;transition-delay:calc(var(--i) * 2ms)}
+/* 니즈 깔때기 — 아파트멘터리 12 방법 격자를 흐름으로 */
+.skb{padding:56px 48px}
+.sk{width:100%;font-family:var(--font)}
+.sk .sb,.sk .mb{fill:#E9E9E9}
+.sk .rb{fill:#F2F2F2;opacity:.07}
+.sk .rb2{fill:#F2F2F2;opacity:.05}
+.sk .sl{fill:#B3B3B3;font-size:15px}
+.sk .sn{fill:#F2F2F2;font-size:15px;font-weight:600}
+.sk .sd{fill:#8E8E8E;font-size:13px}
+.sk .big{fill:#F2F2F2;font-size:56px;font-weight:600;letter-spacing:-.04em}
+.sk .g0{fill:#F2F2F2}.sk .g1{fill:#C9C9C9}.sk .g2{fill:#8A8A8A}.sk .g3{fill:#5A5A5A}
+/* 하루 곡선 — 이마트 07 · 아본 13 저니맵 */
+.jb{padding:72px 56px 64px}
+.jin{position:relative}
+.jt{position:absolute;top:18px;font-size:12px;color:#8E8E8E}
+.jt.e{right:0}
+.jy{width:100%;display:block;overflow:visible}
+.jy .gl{stroke:#2C2D2F;stroke-width:1;stroke-dasharray:3 5}
+.jy .bl{stroke:#2C2D2F;stroke-width:1}
+.jy .jl{fill:none;stroke:#F2F2F2;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.3,1)}
+.in .jy .jl{stroke-dashoffset:0}
+.jy .jd{fill:var(--fail);opacity:0;transition:opacity .4s;transition-delay:calc(.5s + var(--i) * .5s)}
+.in .jy .jd{opacity:1}
+.jy .je{fill:#F2F2F2}
+.jb ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px}
+.jb li{padding:0 24px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.jb li b{font-size:24px;line-height:1.4;font-weight:600}
+.jb li p{color:#9A9A9A}
+.jb li em{font-size:12px;color:#F2F2F2;margin-top:auto;padding-top:8px}
+.goal{padding:96px 72px}
+.goal p{font-size:clamp(36px,4.6vw,64px);line-height:1.3;font-weight:600;letter-spacing:-.035em}
+.goal span{color:#4A4B4D}
+/* 숫자 격자 — 아파트멘터리 15 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);padding:72px 0}
+.nums>div{padding:0 48px;display:flex;flex-direction:column;gap:10px}
+.nums>div+div{box-shadow:-1px 0 0 #2E2F31}
+.nums b{font-size:88px;line-height:1;font-weight:600;letter-spacing:-.04em;margin-bottom:28px}
+.nums strong{font-weight:600}
+.nums span{color:#9A9A9A}
+.nums em{font-size:12px;color:#F2F2F2;margin-top:20px}
+/* 눈길의 양 — 걸스플래닛 09 선 그림 원 · 레이지나잇 10 세 장 */
+.rings .bd{aspect-ratio:4/5;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px}
+.rings .no{position:absolute;top:28px;left:32px;font-size:12px;color:#8E8E8E}
+.rg{width:62%;overflow:visible}
+.rg .rg0{fill:none;stroke:#5A5B5D;stroke-width:1;stroke-dasharray:2 4}
+.rg .rg1{fill:none;stroke:#2E2F31;stroke-width:1}
+.rg .rgf{fill:#F2F2F2;transform-origin:130px 130px;transform:scale(.2);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .rg .rgf{transform:none}
+.rings figcaption{position:absolute;left:32px;right:32px;bottom:28px}
+.rings figcaption b{display:block;font-weight:600}
+.rings figcaption span{display:block;color:#9A9A9A}
+
+@media (max-width:1024px){
+ .wall{padding:40px 24px}.stat{grid-template-columns:1fr;padding:32px 24px;gap:32px}.sx b,.nums b{font-size:56px}
+ .scx{overflow-x:auto}.sk,.jin{min-width:900px}.skb,.jb{padding:32px 20px}
+ .nums{grid-template-columns:1fr;padding:16px 0}.nums>div{padding:24px}.nums>div+div{box-shadow:0 -1px 0 #2E2F31}
+ .goal{padding:48px 24px}
+}
+@media (prefers-reduced-motion:reduce){.jy .jl{stroke-dashoffset:0;transition:none}.jy .jd{opacity:1}.rg .rgf{transform:none}.wall .hi{color:#F2F2F2}}
+.rg .rg1{stroke:#2E2F31}
+.rg .rgo{fill:none;stroke:#F2F2F2;stroke-width:1}
+.rg .rgf{fill:#F2F2F2;opacity:.92}
+.rg{isolation:isolate}
+.rg .rg1{mix-blend-mode:difference;stroke:#4A4B4D}
+@media (max-width:600px){
+ .jin{min-width:0}.jy,.jt{display:none}
+ .jb ol{grid-template-columns:1fr;gap:28px;margin-top:0}
+ .jb li{text-align:left;padding:0}
+ .jb li b::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--fail);margin-right:10px;vertical-align:3px}
+}

@@ -1,0 +1,141 @@
+/* 기획 섹션 시안 비교 — B 토큰 위에 레퍼런스 프레임을 치수대로 옮김 */
+.lab-top{padding-top:120px}
+.lab-top h1{font-size:24px}
+.lab-top p{color:#8E8E8E;margin-top:12px;max-width:720px}
+.lab-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.lab-nav a{font-size:12px;padding:6px 12px;border:1px solid #2E2F31;border-radius:6px;color:#B3B3B3;text-decoration:none}
+.grp{padding-top:200px}
+.grp>.w>h2{font-size:12px;color:#8E8E8E;padding-bottom:16px;border-bottom:1px solid #2E2F31}
+.lv{padding-top:160px}
+.tag{font-size:12px;color:var(--yellow);margin-bottom:24px}
+.tag span{color:#6E6E6E;margin-left:8px}
+
+/* ── 기사의 말 나 · 걸스플래닛999 05–06 FAN 카드 ── */
+.fan{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.fan .fc{display:grid;gap:20px}
+.fan .fc:nth-child(2){margin-top:160px}
+.fq{height:380px;border-radius:10px;background:linear-gradient(180deg,#19191C 0%,#212125 100%);padding:70px 50px 60px;display:flex;flex-direction:column;justify-content:space-between}
+.fq em{font-size:20px;line-height:1;color:#5E5E63}
+.fq p{font-size:24px;line-height:1.6;font-weight:600;letter-spacing:-.02em;color:#56565B;transition:color .5s ease;max-width:30em;text-wrap:balance}
+.fq.on p{color:#F2F2F2}
+
+/* ── 기사의 말 다 · SKBP 02–03 흐린 사진 위 반투명 카드 ── */
+.skp{position:relative;height:880px;overflow:hidden;background:#C9CDD3;color:#111}
+.skp .bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(28px) saturate(.9) brightness(1.06)}
+.skp .tt{position:absolute;left:64px;top:96px;font-size:88px;line-height:1.02;font-weight:600;letter-spacing:-.045em}
+.skp .tw{position:absolute;left:52%;top:96px;font-size:88px;line-height:1.02;font-weight:600;letter-spacing:-.045em;color:#fff}
+.skp .sub{position:absolute;left:64px;bottom:80px;width:420px}
+.skp .sub b{display:block;text-wrap:balance;font-size:28px;line-height:1.3;font-weight:600;letter-spacing:-.03em}
+.skp .sub span{display:block;font-size:13px;line-height:1.6;color:#2A2A2A;margin-top:20px}
+.skc{position:absolute;width:248px;min-height:248px;border-radius:44px;padding:36px 26px;background:rgba(255,255,255,.38);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.skc em{font-size:12px;line-height:1.4;color:#4A4D52}
+.skc p{font-size:19px;line-height:1.45;font-weight:600;letter-spacing:-.03em;color:#141414;text-wrap:balance}
+.skc{width:216px;min-height:216px}
+.skc.c1{left:46%;top:330px}
+.skc.c2{left:64%;top:250px}
+.skc.c3{left:82%;top:120px}
+.skc.c4{left:64%;top:520px}
+.skc.c5{left:82%;top:390px}
+
+/* ── 기사의 말 라 · 뉴 에이본 05 사진 네 칸 + 검은 띠 ── */
+.av{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.av figure{position:relative;aspect-ratio:720/465;overflow:hidden;background:#222}
+.av img{width:100%;height:100%;object-fit:cover}
+.av figcaption{position:absolute;text-wrap:balance;max-width:min(78%,460px);background:#000;color:#fff;font-size:15px;line-height:1.55;font-weight:600;padding:9px 14px}
+.av .p1 figcaption{left:40px;bottom:40px}
+.av .p2 figcaption{left:58%;top:58%;transform:translateX(-30%)}
+.av .p3 figcaption{left:40px;top:40px}
+.av .p4 figcaption{left:40px;top:40px}
+
+/* ── 기사의 말 마 · 이마트 05 가로 막대 ── */
+.bar5{padding:80px 72px 88px}
+.bar5+.bar5{margin-top:var(--gap)}
+.bh{display:flex;align-items:baseline;gap:28px;margin-bottom:56px}
+.bh b{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.04em}
+.bh span{color:#9A9A9A;max-width:520px}
+.bh span strong{display:block;color:#E9E9E9;font-weight:600;font-size:12px;margin-bottom:4px}
+.br{list-style:none;display:grid;gap:22px}
+.br li{display:block}
+.br li>span{display:block;font-size:12px;color:#8E8E8E;margin-bottom:6px}
+.br .tr{display:flex;align-items:center;gap:20px}
+.br i{display:block;flex:none;height:24px;border-radius:12px;background:#3A3B3D;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 90ms)}
+.br .hl i{background:#F2F2F2}
+.br em{font-size:15px;color:#8E8E8E;line-height:24px}
+.br .hl em{color:#F2F2F2;font-weight:600}
+.br{--rest:120px}
+.in .br i{width:max(24px,calc((100% - var(--rest)) * var(--v) / 100))}
+
+/* ── 니즈 가 · 아파트멘터리 15 숫자 격자 ── */
+.ap{padding:96px 72px 104px}
+.ap+.ap{margin-top:var(--gap)}
+.ap .ag{display:grid;grid-template-columns:repeat(3,1fr);column-gap:64px;row-gap:88px}
+.ap .ag.g4{grid-template-columns:repeat(4,1fr);column-gap:48px}
+.ap b{display:block;font-size:56px;line-height:1;font-weight:600;letter-spacing:-.04em}
+.ap strong{display:block;font-size:20px;line-height:1.4;font-weight:600;margin-top:22px}
+.ap span{display:block;color:#9A9A9A;margin-top:14px;max-width:22em;text-wrap:balance}
+.ap .ah{font-size:24px;line-height:1.4;margin-bottom:72px;max-width:24em}
+.ap .ah em{color:#6E6E6E}
+
+/* ── 네 곳 가 · 티유니버스 07 엇갈린 카드 ── */
+.tu{position:relative;display:grid;grid-template-columns:repeat(3,1fr);column-gap:20px;align-items:start}
+.tu .col{display:grid;gap:20px}
+.tu .col:nth-child(1){margin-top:125px}
+.tu .col:nth-child(2){margin-top:265px}
+.tc{aspect-ratio:1/1;border-radius:30px;background:#262729;padding:52px 46px 48px;display:flex;flex-direction:column;justify-content:space-between;opacity:.22;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;transition-delay:calc(var(--i) * 160ms)}
+.in .tc{opacity:1;transform:none}
+.tc h3{font-size:24px;line-height:1.3;font-weight:600;color:#C9C9C9}
+.tc b{display:block;font-size:15px;font-weight:600;color:#F2F2F2;margin-bottom:12px}
+.tc p{color:#9A9A9A}
+
+/* ── 네 곳 나 · 에어프레미아 12–13 캡슐 ── */
+.capw{padding:80px 56px 72px}
+.caps{display:flex;gap:16px;align-items:stretch;height:440px}
+.cap{flex:0 0 200px;display:flex;flex-direction:column;gap:16px;transition:flex-basis .6s cubic-bezier(.3,.7,.2,1)}
+.cap[aria-selected=true]{flex:1 1 auto}
+.cap .lb{text-align:center;font-size:12px;color:#8E8E8E;transition:color .3s}
+.cap[aria-selected=true] .lb{color:#F2F2F2}
+.cb{position:relative;flex:1;border-radius:999px;overflow:hidden;background:#2A2B2D}
+.cb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.cap .pp{position:absolute;inset:0;padding:48px 96px;background:#F2F2F2;color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;transition:opacity .4s;pointer-events:none}
+.cap[aria-selected=true] .pp{opacity:1;transition-delay:.25s}
+.cap[aria-selected=true] img{opacity:0}
+.pp em{font-size:12px;font-weight:600;color:var(--fail)}
+.pp h3{font-size:24px;line-height:1.35;font-weight:600}
+.pp p{color:#5E5E5E;max-width:30em}
+.pp .qq{display:block;text-wrap:balance;margin-top:10px;color:var(--fail);font-weight:600;max-width:30em}
+.cap:focus-visible{outline-offset:4px}
+
+/* ── 네 곳 다 · 이마트 11 점선 기둥 ── */
+.em{padding:88px 56px 96px}
+.em ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px}
+.em li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.em .qq{display:block;font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.03em;min-height:6em;color:#F2F2F2;text-wrap:balance}
+.em .dl{width:0;height:120px;border-left:1px dashed #6E6E6E;position:relative;margin:28px 0 20px;transform-origin:top;transform:scaleY(0);transition:transform .9s ease;transition-delay:calc(var(--i) * 140ms)}
+.em .dl::after{content:'';position:absolute;left:-4px;bottom:-4px;width:7px;height:7px;border-radius:50%;background:var(--fail)}
+.in .em .dl,.em.in .dl{transform:none}
+.em b{font-size:16px;font-weight:600}
+.em p{color:#8E8E8E;font-size:14px;line-height:1.85;margin-top:10px;max-width:17em;text-wrap:balance}
+
+@media (max-width:1024px){
+ .fq{height:auto;min-height:280px;padding:40px 32px}.fq p{font-size:20px}
+ .skp{height:auto;padding:48px 24px}.skp .bg{inset:0;width:100%;height:100%}
+ .skp .tt,.skp .tw,.skp .sub,.skcs{position:relative;left:auto;top:auto;bottom:auto}.skc{position:static}
+ .skp .tt,.skp .tw{font-size:48px}.skp .sub{width:auto;margin:32px 0}
+ .skcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skc{width:auto;min-height:200px;margin:0!important;border-radius:32px;padding:28px 18px}
+ .bar5{padding:40px 24px}.bh{flex-direction:column;gap:16px}
+ .ap{padding:48px 24px}.ap .ag,.ap .ag.g4{grid-template-columns:1fr 1fr;row-gap:48px;column-gap:24px}.ap b{font-size:44px}
+ .tu{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:20px}.tc{aspect-ratio:auto;min-height:300px;padding:40px 32px}.tu .col{margin-top:0!important}.tu .col:nth-child(3){grid-column:1/3;grid-template-columns:1fr 1fr}
+ .capw{padding:32px 20px}.caps{height:auto;flex-direction:column}.cap{flex:0 0 auto}.cb{height:140px;border-radius:70px;flex:none}.cap[aria-selected=true] .cb{height:auto;border-radius:40px}
+ .cap[aria-selected=true] .pp{position:relative}.cap .pp{padding:40px 32px}
+ .em{padding:48px 24px}.em ol{grid-template-columns:1fr 1fr;row-gap:56px}
+}
+@media (max-width:600px){
+ .fan{grid-template-columns:1fr}.fan .fc:nth-child(2){margin-top:0}
+ .av{grid-template-columns:1fr}.av figcaption{left:16px!important;right:16px!important;bottom:16px!important;top:auto!important;transform:none!important;max-width:none;font-size:14px}
+ .skcs{grid-template-columns:1fr}
+ .br{--rest:56px}
+ .ap .ag,.ap .ag.g4{grid-template-columns:1fr}
+ .tu,.tu .col:nth-child(3){grid-template-columns:1fr}.tu .col:nth-child(3){grid-column:auto}
+ .em ol{grid-template-columns:1fr}.em .qq{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.tc{opacity:1;transform:none;transition:none}.br i{transition:none}.em .dl{transform:none;transition:none}.cap,.cb img,.cap .pp{transition:none}}

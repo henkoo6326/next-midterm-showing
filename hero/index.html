@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXT · 히어로 앱 카드</title>
+<style>
+  :root{
+    --blue:#0A84FF;               /* iOS systemBlue (어두운 모드) */
+    --label:#FFFFFF;
+    --label-2:rgba(235,235,245,.62);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#131313;overflow:hidden}   /* B 사이트 바탕색 */
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:-0.02em;
+  }
+
+  /* 1920×1080 판 그대로 두고 창에 맞춰 줄임 */
+  .stage{
+    position:absolute;left:50%;top:50%;width:1920px;height:1080px;
+    display:grid;grid-template-columns:960px 960px;
+    transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center;
+  }
+  /* 좁은 틀(휴대폰): 오른쪽 판 가운데(카드)를 틀 가운데로, 카드가 틀 폭의 80 % */
+  .stage.solo{transform:translate(calc(-50% - 480px * var(--fit,1)),-50%) scale(var(--fit,1))}
+
+  /* ── 왼쪽: 최신 UI 키트(r51v 폰 부품을 그대로 떼어 옴) ── */
+  .left{background:#1A1A1A;position:relative;display:grid;place-items:center}
+  .kit{
+    --s:.8;                                   /* 폰 pt → 판 px */
+    display:grid;gap:calc(12px*var(--s));   /* 카드 144 + 12 + 버튼 56 = 사진 타일 212 */
+    grid-template-columns:calc(358px*var(--s)) calc(175px*var(--s));
+    grid-template-areas:"card site" "act site" "tab ic";
+    align-items:center;
+  }
+  .kit img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+  .k-card{grid-area:card}
+  .k-act{grid-area:act}
+  .k-site{grid-area:site;align-self:stretch;display:flex;align-items:center}
+  .k-tab{grid-area:tab}
+  .k-ic{grid-area:ic;display:flex;justify-content:center;gap:calc(8px*var(--s))}
+  .k-ic img:nth-child(1){width:calc(48px*var(--s))}
+  .k-ic img:nth-child(2){width:calc(104px*var(--s))}
+
+  /* ── 오른쪽: 사진 + 앱 카드 ── */
+  .right{position:relative;overflow:hidden;background:#1E2220}
+  .photo{position:absolute;left:-1099px;top:-10px;width:2197px;height:1232px;display:block;user-select:none;opacity:.9}   /* 배경 사진 90 % */
+
+  /* 앱 카드 · Liquid Glass — 크기는 처음 판의 0.8배, 오른쪽 판 정가운데 */
+  .card{
+    --pad:26px; --icon:146px; --gap:24px;
+    --w:446px;  --h:198px;                    /* h = 여백 26 + 아이콘 146 + 여백 26 */
+    position:absolute;width:var(--w);height:var(--h);
+    left:calc((960px - var(--w))/2);top:calc((1080px - var(--h))/2);
+    border-radius:58px;                       /* 아이콘 반경 33 + 여백 26 = 동심원 */
+    isolation:isolate;
+  }
+  /* 뒤 사진을 카드 안에서 다시 그려 굴절·번짐을 줌 (자리는 스크립트가 맞춤) */
+  .glass{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-2;background:#1E2220}
+  .glass img{position:absolute;width:2197px;height:1232px;filter:url(#lg);opacity:.9}   /* 유리 속 사진도 바깥과 같게 */
+  /* ?bg=box : 문 앞 상자 사진(1920×2160) */
+  /* 카드·키트는 탑차 판처럼 정가운데(540) 그대로. 사진을 1.16배 키워 위에 붙임 →
+     상자(원래 판 x 206~667 · y 586~890)가 카드 아래 41px(680~1032)로 내려가고 가로 가운데가 카드 가운데(480)와 맞음 */
+  .right.bg-box .photo{left:-27px;top:0;width:1114px;height:1253px}   /* 정수로: 유리 속 사진과 픽셀이 어긋나지 않게 */
+  .tint{
+    position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.13),rgba(255,255,255,0) 55%),
+      linear-gradient(180deg,rgba(28,28,31,.46),rgba(14,14,16,.60));
+    box-shadow:
+      inset 0 1.2px 0 rgba(255,255,255,.30),
+      inset 0 -1px 0 rgba(255,255,255,.07),
+      inset 0 0 22px rgba(255,255,255,.05);
+  }
+  /* 가장자리 빛 테: 왼쪽 위·오른쪽 아래만 밝게 */
+  .tint::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;
+    background:linear-gradient(135deg,
+      rgba(255,255,255,.62) 0%,rgba(255,255,255,.14) 18%,rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0) 62%,rgba(255,255,255,.12) 82%,rgba(255,255,255,.42) 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+
+  .icon{position:absolute;left:var(--pad);top:var(--pad);width:var(--icon);height:var(--icon);display:block}
+  /* 글 묶음: 제목 윗선 = 아이콘 윗선, 단추 아랫선 = 아이콘 아랫선 */
+  .meta{position:absolute;left:calc(var(--pad) + var(--icon) + var(--gap));top:var(--pad);height:var(--icon);
+    display:flex;flex-direction:column}
+  .name{margin:var(--name-trim,-6px) 0 0;color:var(--label);font-size:27px;line-height:1.15;font-weight:600}
+  .sub{margin:4px 0 0;color:var(--label-2);font-size:18px;line-height:1.3;font-weight:400;white-space:nowrap}
+  .actions{margin-top:auto;display:flex;align-items:center;gap:11px}
+
+  .btn{
+    -webkit-appearance:none;appearance:none;border:0;margin:0;padding:0;cursor:pointer;
+    font:inherit;letter-spacing:inherit;color:#fff;height:38px;border-radius:19px;
+    display:inline-grid;place-items:center;position:relative;
+    transition:transform .18s cubic-bezier(.3,.7,.4,1),filter .18s,width .42s cubic-bezier(.3,.7,.2,1),background-color .3s;
+  }
+  .btn:active{transform:scale(.94)}
+  .btn:focus-visible{outline:3px solid rgba(10,132,255,.55);outline-offset:3px}
+
+  /* 받기: 파랑 알약 */
+  .get{
+    width:86px;font-size:16px;font-weight:600;background:var(--blue);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.12);
+  }
+  .get:hover{filter:brightness(1.08)}
+  .get .txt{transition:opacity .2s}
+  .get .ring{position:absolute;inset:0;width:38px;height:38px;opacity:0;transition:opacity .2s}
+  .get.loading{width:38px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .get.loading .txt{opacity:0}
+  .get.loading .ring{opacity:1}
+  .get.done{width:92px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+  .ring circle.track{stroke:rgba(255,255,255,.22)}
+  .ring circle.prog{stroke:var(--blue);stroke-dasharray:113.1;stroke-dashoffset:113.1;transform:rotate(-90deg);transform-origin:24px 24px}
+  .get.loading .ring circle.prog{animation:fill 1.6s cubic-bezier(.4,.1,.3,1) forwards}
+  @keyframes fill{to{stroke-dashoffset:0}}
+
+  /* 공유: 둥근 유리 단추 */
+  .share{
+    width:38px;background:rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .share:hover{background:rgba(255,255,255,.2)}
+  .share svg{width:18px;height:18px;margin-top:-2px}
+
+  @media (prefers-reduced-motion:reduce){
+    .btn{transition:none}
+    .get.loading .ring circle.prog{animation-duration:.01s}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
+    <!-- 카드 자리에만 굴절 맵을 깔고 나머지는 그대로 (x·y·크기는 스크립트가 카드에 맞춤) -->
+    <feFlood flood-color="rgb(128,128,128)" result="flat"/>
+    <feImage id="lgmap" href="assets/glass-map.png" x="0" y="0" width="446" height="198" preserveAspectRatio="none" result="edge"/>
+    <feComposite in="edge" in2="flat" operator="over" result="map"/>
+    <feDisplacementMap id="lgdisp" in="SourceGraphic" in2="map" scale="51" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+    <feGaussianBlur in="bent" stdDeviation="6" result="soft"/>
+    <feColorMatrix in="soft" type="saturate" values="1.55"/>
+  </filter>
+</svg>
+
+<main class="stage" id="stage" aria-label="NEXT app concept">
+  <section class="left" aria-label="NEXT UI kit">
+    <div class="kit">
+      <img class="k-card" src="assets/kit/card_main.png" alt="Building card: 12th floor, unit 1203, 2 boxes at the door">
+      <img class="k-act" src="assets/kit/actions.png" alt="Buttons: entrance won't open, photo of 1203">
+      <div class="k-site"><img src="assets/kit/tile_site.png" alt="Tile: 2 complexes visited for the first time"></div>
+      <img class="k-tab" src="assets/kit/tabbar.png" alt="Tab bar: today, check, complex, my info, scan">
+      <div class="k-ic">
+        <img src="assets/kit/call.png" alt="Call button">
+        <img src="assets/kit/aibell.png" alt="AI and notification buttons">
+      </div>
+    </div>
+  </section>
+
+  <section class="right">
+    <img class="photo" id="photo" src="assets/truck-side.jpg" alt="Delivery truck stopped beside a crosswalk, seen from above">
+
+    <article class="card" id="card" aria-label="NEXT app">
+      <div class="glass" aria-hidden="true"><img id="glassimg" src="assets/truck-side.jpg" alt=""></div>
+      <div class="tint" aria-hidden="true"></div>
+
+      <img class="icon" src="assets/next-icon-yellow.png" alt="NEXT app icon">
+      <div class="meta">
+        <h1 class="name">NEXT</h1>
+        <p class="sub">Your next stop, already ready</p>
+        <div class="actions">
+          <button class="btn get" id="get" type="button" aria-label="Get NEXT">
+            <span class="txt">GET</span>
+            <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="track" cx="24" cy="24" r="18" fill="none" stroke-width="3.6"/>
+              <circle class="prog" cx="24" cy="24" r="18" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+              <rect x="19.5" y="19.5" width="9" height="9" rx="2" fill="#0A84FF"/>
+            </svg>
+          </button>
+          <button class="btn share" type="button" aria-label="Share NEXT">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.5v11"/>
+              <path d="M8 7.3 12 3.5l4 3.8"/>
+              <path d="M8.5 10.5H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<script>
+  // 창 크기에 맞춰 1920×1080 판을 줄임
+  const stage=document.getElementById('stage');
+  const fit=()=>{
+    const solo=innerWidth/innerHeight<1.2;
+    stage.classList.toggle('solo',solo);
+    stage.style.setProperty('--fit',solo?innerWidth*.8/446:Math.min(innerWidth/1920,innerHeight/1080));
+  };
+  addEventListener('resize',fit);fit();
+
+  // 배경 사진: ?bg=truck(기본, 탑차) | box(문 앞 상자)
+  const BG={truck:['assets/truck-side.jpg','Delivery truck stopped beside a crosswalk, seen from above'],
+            box:['assets/door-box.jpg','Parcel box left in front of an apartment door']};
+  const bg=BG[new URLSearchParams(location.search).get('bg')]?new URLSearchParams(location.search).get('bg'):'truck';
+  document.querySelector('.right').classList.add('bg-'+bg);stage.classList.add('bg-'+bg);
+  document.getElementById('photo').src=BG[bg][0];document.getElementById('photo').alt=BG[bg][1];
+  document.getElementById('glassimg').src=BG[bg][0];
+
+  // 카드 안 유리: 뒤 사진·굴절 맵을 카드 자리에 맞춤 (카드 크기·자리·사진을 바꿔도 따라옴)
+  const syncGlass=()=>{
+    const c=document.getElementById('card'),p=document.getElementById('photo');
+    const dx=c.offsetLeft-p.offsetLeft,dy=c.offsetTop-p.offsetTop;
+    const g=document.getElementById('glassimg');g.style.left=(-dx)+'px';g.style.top=(-dy)+'px';
+    g.style.width=p.offsetWidth+'px';g.style.height=p.offsetHeight+'px';
+    const m=document.getElementById('lgmap');
+    m.setAttribute('x',dx);m.setAttribute('y',dy);m.setAttribute('width',c.offsetWidth);m.setAttribute('height',c.offsetHeight);
+  };
+  syncGlass();
+
+  // GET → 받는 중(고리) → OPEN → 다시 GET
+  const get=document.getElementById('get'),txt=get.querySelector('.txt');
+  let timer=null;
+  get.addEventListener('click',()=>{
+    if(get.classList.contains('loading'))return;
+    if(get.classList.contains('done')){
+      get.classList.remove('done');txt.textContent='GET';get.setAttribute('aria-label','Get NEXT');return;
+    }
+    get.classList.add('loading');get.setAttribute('aria-label','Downloading NEXT');
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      get.classList.remove('loading');get.classList.add('done');
+      txt.textContent='OPEN';get.setAttribute('aria-label','Open NEXT');
+    },matchMedia('(prefers-reduced-motion: reduce)').matches?50:1750);
+  });
+</script>
+</body>
+</html>

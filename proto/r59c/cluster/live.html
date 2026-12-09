@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>@font-face{font-family:'Wanted Sans';src:url('../../fonts/WantedSans-Regular.ttf');font-weight:400}@font-face{font-family:'Wanted Sans';src:url('../../r18/fonts/WantedSans-Medium.ttf');font-weight:500}@font-face{font-family:'Wanted Sans';src:url('../../fonts/WantedSans-SemiBold.ttf');font-weight:600}html,body{margin:0;background:#000;overflow:hidden}text{font-family:'Wanted Sans'}canvas{position:relative;display:block;width:100vw;height:50vw}svg{position:absolute;left:0;top:0;display:block}
+/* 방향지시등 깜빡임 : 1분에 90번(켜짐 · 꺼짐 반반) */
+.bl{animation:bl .667s linear infinite}@keyframes bl{0%,49.9%{opacity:1}50%,100%{opacity:0}}.still .bl{animation:none}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script></head><body><svg id="bg" width="100%" viewBox="0 0 800 400"></svg><svg id="rd" width="100%" viewBox="0 0 800 400"></svg><canvas id="c" width="1600" height="800"></canvas><svg id="s" width="100%" viewBox="0 0 800 400"></svg><script src="../../js/next-icons50.js"></script><script type="module">
+import {make} from './scene.js';import {TOPT} from './tt.js';import {SC,KEYS,FKEYS,CV,hud,lead,BG,OPT} from './ui.js';
+const q=new URLSearchParams(location.search),v=q.get('v')||'a',el=document.getElementById('s'),rd=document.getElementById('rd'),bg=document.getElementById('bg'),S=make(document.getElementById('c'),2);
+if(q.get('still'))document.body.classList.add('still');
+/* r53 : g = 양쪽 숫자 게이지 방식(line · fill · cell · hatch · none) */
+if(q.get('g'))OPT.g=q.get('g');
+if(q.get('c'))OPT.c=q.get('c');if(q.get('lead'))OPT.lead=+q.get('lead');if(q.get('bi'))OPT.bi=+q.get('bi');if(q.get('tire'))TOPT.tire=q.get('tire');
+/* k = 장면 이름(all · cruise · turn · hold · stop) */
+const show=key=>{const s=SC[key],cv=CV[v]||{},p=S.draw(s.k,s.evd?{...s,ev:[[s.evd]]}:s,{lanes:!!cv.lanes,fov:cv.fov,dy:cv.dy,dx:cv.dx,yT:cv.yT,yI:cv.yI});bg.innerHTML=BG?BG(v,s):'';const g=p.svg+lead(S.proj,s,cv.leadLab!==0);rd.innerHTML=cv.clip?`<defs><clipPath id="cp"><rect x="${cv.clip[0]}" y="0" width="${cv.clip[1]-cv.clip[0]}" height="400"/></clipPath></defs><g clip-path="url(#cp)">${g}</g>`:g;el.innerHTML=hud(v,s,p,S.proj)};
+await S.load;show(q.get('k')||'cruise');window.ready=1;window.S=S;window.show=show;
+/* 재생 : 장면을 3.6초씩 차례로 (다 켠 모습은 빼고) */
+if(q.get('play')){const K=KEYS.filter(k=>k!=='all');let i=0;show(K[0]);setInterval(()=>{i=(i+1)%K.length;show(K[i])},3600)}
+/* r52 플로우 재생 : K0 → K7 차례로 3초씩. 바깥 페이지에 지금 장면을 알림 · 바깥에서 장면을 고를 수 있음 */
+if(q.get('flow')){let i=Math.max(0,FKEYS.indexOf(q.get('k'))),tm=null;const go=j=>{i=(j+FKEYS.length)%FKEYS.length;show(FKEYS[i]);parent.postMessage({flow:FKEYS[i]},'*')};
+ const run=()=>{clearInterval(tm);tm=setInterval(()=>go(i+1),3000)};go(i);if(q.get('flow')!=='hold')run();
+ addEventListener('message',e=>{const d=e.data||{};if(d.go){go(FKEYS.indexOf(d.go));if(d.stay)clearInterval(tm);else run()}})}
+</script></body></html>
