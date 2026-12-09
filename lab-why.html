@@ -70,7 +70,6 @@
 
 <div style="height:200px"></div>
 </main>
-<nav class="vs" aria-label="시안 바꾸기"><a href="b.html">B</a><a href="lab-plan.html">기획 시안</a><a href="lab-goal.html">목표 시안</a><a href="lab-why.html" aria-current="page">세 화면 시안</a></nav>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
 document.querySelectorAll('.rings').forEach(el=>io.observe(el));

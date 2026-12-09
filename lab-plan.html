@@ -99,7 +99,6 @@
 <section class="lv"><p class="w tag">네 곳 공통<span>목표 판은 어느 시안이든 그대로 이어져요</span></p><figure class="w bd goal"><p><span>시간은 약속하지 않아요.</span><br>다시 가는 걸음을 없애요</p></figure></section>
 <div style="height:200px"></div>
 </main>
-<nav class="vs" aria-label="시안 바꾸기"><a href="a.html">A</a><a href="b.html">B</a><a href="c.html">C</a><a href="lab-plan.html" aria-current="page">기획 시안</a></nav>
 <script>
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.3});
 document.querySelectorAll('.stat,[data-io]').forEach(el=>seen.observe(el));
