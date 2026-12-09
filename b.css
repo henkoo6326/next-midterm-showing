@@ -460,3 +460,10 @@ em{font-style:normal}
 
 /* 12-09 위 줄 가운데 글(히어로 제목과 겹침) 뺌 → 해는 오른쪽 자리 그대로 */
 .bar .yr{grid-column:3}
+
+/* 12-09 플로우 걸음 : 숫자 밑이 아니라 옆에 글 */
+.stp.g3 button{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
+.stp.g3 button i{grid-column:1/-1}
+.stp.g3 button .l{margin:0;font-size:16px;line-height:1.6;color:var(--sub);font-variant-numeric:tabular-nums}
+@media (max-width:600px){.stp.g3 button{column-gap:6px}.stp.g3 button .l{font-size:14px}}
+@media (max-width:600px){.stp.g3{grid-template-columns:1fr;row-gap:16px}}
