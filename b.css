@@ -429,10 +429,31 @@ em{font-style:normal}
 .aisw button[aria-selected=true] .bb{background:var(--tx);color:#131313}
 .aisw button:not([aria-selected=true]):hover .bb{color:var(--tx)}
 @media (max-width:1024px){.aisw{flex-direction:column}.aisw button{flex:none}}
-/* 12-09 걸음 점 숨 쉬게(점 5 · 틈 16 · 지금 막대 24) */
-.vst{gap:16px}
+
+/* 12-09 모티프 넷 · 아이콘 50 */
+.mtf{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--gap)}
+.mtf .bd{margin-top:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.mtf svg{width:78%;height:auto;overflow:visible}
+.mtf .gd{fill:none;stroke:#2A2B2C;stroke-width:1px;vector-effect:non-scaling-stroke}
+.mtf .fr{fill:none;stroke:#3A3B3C;stroke-width:1px;vector-effect:non-scaling-stroke}
+.mtf .gl{fill:none;stroke:#8E8E8E;stroke-width:1px;vector-effect:non-scaling-stroke}
+.mtf .cl{fill:none;stroke:#8E8E8E;stroke-width:1px;vector-effect:non-scaling-stroke}
+.mtf .on{fill:var(--tx)}
+.mtf .dm{fill:#46484A}
+.mtf figcaption{margin-top:16px;font-size:16px;line-height:1.6;color:#B3B3B3;text-wrap:pretty}
+.mtf figcaption b{display:block;font-weight:600;color:var(--tx)}
+.ico{margin-top:40px;padding:72px 64px}
+.ico ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,1fr);row-gap:48px;column-gap:var(--gap)}
+.ico li{display:flex;flex-direction:column;align-items:center;gap:16px}
+.ico svg{width:40px;height:40px;fill:var(--tx)}
+.ico span{font-size:13px;line-height:1.4;color:var(--sub);text-align:center;word-break:keep-all}
+.ico+.xp{margin-top:var(--gap)}
+@media (max-width:1024px){.mtf{grid-template-columns:1fr 1fr;row-gap:40px}.ico{padding:48px 24px}.ico ul{grid-template-columns:repeat(5,1fr);row-gap:36px}}
+@media (max-width:600px){.mtf{column-gap:12px;row-gap:28px}.mtf svg{width:84%}.ico{padding:40px 16px}.ico ul{column-gap:8px}.ico svg{width:32px;height:32px}.ico span{font-size:12px}}
+
+/* 12-09 배포 세션에서 받은 것 : 걸음 점(점 5 · 틈 8 · 지금 막대 24, 12-09 「넓어졌어」로 틈 16 → 8), Voice AI 걸음은 위 말풍선과 같은 오른쪽 선 */
+.vst{gap:8px}
 .vst button i{width:5px;height:5px}
 .vst button.on i{width:24px}
-/* 12-09 Voice AI 걸음 = 위 대화 말풍선과 같은 오른쪽 선 */
 #ai .vst{justify-content:flex-end}
 #ai .vdesc{text-align:right}
