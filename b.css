@@ -429,3 +429,10 @@ em{font-style:normal}
 .aisw button[aria-selected=true] .bb{background:var(--tx);color:#131313}
 .aisw button:not([aria-selected=true]):hover .bb{color:var(--tx)}
 @media (max-width:1024px){.aisw{flex-direction:column}.aisw button{flex:none}}
+/* 12-09 걸음 점 숨 쉬게(점 5 · 틈 16 · 지금 막대 24) */
+.vst{gap:16px}
+.vst button i{width:5px;height:5px}
+.vst button.on i{width:24px}
+/* 12-09 Voice AI 걸음 = 위 대화 말풍선과 같은 오른쪽 선 */
+#ai .vst{justify-content:flex-end}
+#ai .vdesc{text-align:right}
