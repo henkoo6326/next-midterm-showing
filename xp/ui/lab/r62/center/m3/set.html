@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r61 · 설정 · 회생제동</title>
+<style>html,body{margin:0;overflow:hidden;background:#000!important}#cv{transform-origin:0 0}</style><link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/optic.js"></script><script src="shared/os.js"></script>
+<script src="shared/north.js"></script><script src="shared/r61geo.js"></script><script src="shared/t0map.js"></script><script src="shared/r61.js"></script>
+</head><body><div id="cv"></div>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'a', G = R61GEO, I = OS.I;
+if (Q.has('fit')) { const f = () => document.getElementById('cv').style.transform = `scale(${innerWidth / 1280})`; addEventListener('resize', f); f(); }
+
+/* 독 설정 → 업무 카드 자리에 차 설정. 회생제동 0~3 단계 + i-PEDAL : 단계 수는 기아 다른 차 관행(예시), PV5 카고 단계 수는 확인 못 함 */
+R61.page({ time: '8:44', mid: '1회전 · 정차 12곳', split: .38, dockOn: '설정',
+  nav: (el, w, h) => T0MAP(el, w, h),
+  work: (el, w, h) => { el.innerHTML = `<div class="w set" style="padding:36px 44px"><div class="h">차 설정</div>
+    <div style="margin-top:20px">
+     <div class="sr"><div class="t">회생제동<small>단계가 높을수록 세게 줄여요</small></div><div class="seg">${[0, 1, 2, 3].map(n => `<span class="${n === 2 ? 'on' : ''}">${n}</span>`).join('')}</div></div>
+     <div class="sr"><div class="t">i-PEDAL<small>가속 페달만으로 멈출 때까지 줄여요</small></div><span class="tg61"><i></i></span></div>
+     <div class="sr"><div class="t">후진하면 뒤 카메라 켜기</div><span class="tg61 on"><i></i></span></div></div></div>`; } });
+
+</script></body></html>

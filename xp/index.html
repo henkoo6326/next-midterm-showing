@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXT · 차 안에서 첫 정차까지</title>
+<link rel="preload" href="assets/interior.webp" as="image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/xp.css">
+<script>(()=>{const h=document.documentElement;if(new URLSearchParams(location.search).get('embed')==='1'){h.classList.add('em');try{const p=parent.document.documentElement,f=()=>h.classList.toggle('lt',p.classList.contains('lt'));f();new MutationObserver(f).observe(p,{attributes:true,attributeFilter:['class']})}catch(e){}}})()</script>
+</head>
+<body>
+<main class="page">
+  <section class="xp" data-xp2 aria-labelledby="xp-title">
+    <header class="xp-head">
+      <h1 id="xp-title">출발 전부터 104동 앞까지</h1>
+      <p class="xp-lead">클러스터와 센터페시아가 같은 순간, 같은 숫자로 다음 할 일을 알려요</p>
+    </header>
+
+    <div class="stage is-idle" data-stage>
+      <div class="view" data-view>
+      <div class="world" data-world aria-hidden="true">
+        <div class="sky" data-sky>
+          <video src="assets/video/sky_MJ3.mp4" poster="assets/video/sky_MJ3.jpg" muted playsinline preload="auto"></video>
+        </div>
+        <div class="screen-back" data-back="cluster"></div>
+        <div class="screen-back" data-back="center"></div>
+        <iframe class="screen" data-screen="cluster" title="클러스터" src="ui/lab/r61/cluster/xp.html?he=480" tabindex="-1" scrolling="no"></iframe>
+        <iframe class="screen" data-screen="center" title="센터페시아" src="ui/lab/r62/center/m3/xp.html" tabindex="-1" scrolling="no"></iframe>
+        <iframe class="screen ai" data-screen="ai1" title="센터페시아 AI 처음 가는 단지" src="ui/lab/r45/center/ai.html?s=c1" tabindex="-1" scrolling="no"></iframe>
+        <iframe class="screen ai" data-screen="ai2" title="센터페시아 AI 바뀐 요청" src="ui/lab/r45/center/ai.html?s=c2" tabindex="-1" scrolling="no"></iframe>
+        <img class="interior" src="assets/interior.webp" alt="" width="2944" height="1648" decoding="async">
+        <img class="glare" data-glare="cluster" src="assets/glare_cluster.webp" alt="">
+        <img class="glare" data-glare="center" src="assets/glare_center.webp" alt="">
+        <img class="sheen" data-sheen="cluster" src="assets/sheen_cluster.webp" alt="">
+        <img class="sheen" data-sheen="center" src="assets/sheen_center.webp" alt="">
+      </div>
+      <div class="gate" data-gate>
+        <button type="button" class="btn btn-main" data-start disabled>
+          <span data-start-label>불러오는 중</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-go" data-go hidden>출발</button>
+      </div>
+
+      <div class="cap" data-cap aria-live="polite"><span class="cap-time" data-cap-time></span><span class="cap-text" data-cap-text></span></div>
+
+    </div>
+
+    <nav class="bar" aria-label="장면">
+      <button type="button" class="btn btn-icon is-paused" data-play aria-label="재생" aria-pressed="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5 3l12 7-12 7z"/></svg>
+      </button>
+      <ol class="chips" data-chips>
+        <li><button type="button" data-jump="0">출발 전</button></li>
+        <li><button type="button" data-jump="1">갈림길</button></li>
+        <li><button type="button" data-jump="2">신호 대기</button></li>
+        <li><button type="button" data-jump="3">길주로 우회전</button></li>
+        <li><button type="button" data-jump="4">104동 앞</button></li>
+      </ol>
+      <div class="track" aria-hidden="true"><span data-track></span></div>
+      <button type="button" class="btn btn-zoom" data-zoom aria-pressed="false">가까이 보기</button>
+    </nav>
+    <p class="credit">창밖은 미드저니로 만든 주행 영상 조각을 이어 네비 시간표에 맞춰 다시 맞춘 거예요</p>
+  </section>
+</main>
+<script type="module">import { init } from './js/xp.js'; init(document.querySelector('[data-xp2]'), '');
+if(document.documentElement.classList.contains('em')&&parent!==window){const r=()=>parent.postMessage({xpH:Math.ceil(document.querySelector('.page').getBoundingClientRect().height)},'*');new ResizeObserver(r).observe(document.querySelector('.page'));r()}</script>
+</body>
+</html>

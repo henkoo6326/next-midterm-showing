@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r45 센터 · AI</title>
+<link rel="stylesheet" href="../../r31/center/m3/shared/c.css">
+<style>
+html,body{margin:0;background:#000!important;overflow:hidden}
+#cv{background:#000 center/1280px 720px no-repeat}
+/* 오른쪽 판 덮개 — 엔진 화면의 카드 색(#1B1E21) 그대로, 모서리 · 홈은 원래 화면 것을 살림 */
+.cover{position:absolute;background:#1B1E21}
+.rp{position:absolute;color:#F3F5F6}
+.rp .h{color:#F3F5F6}.rp .h .g{color:#A3AAB1}
+.rp .ord{position:absolute;left:0;right:0}
+.rp .ord .o{grid-template-columns:150px 1fr auto;column-gap:24px}
+.rp .ord .o span:last-child{text-align:right}
+.rp .ord .o.on,.rp .ord .o.on b{color:#F3F5F6}
+.rp .ft{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px;font-size:24px;color:#A3AAB1;white-space:nowrap}
+.rp .ft svg path{fill:#A3AAB1}
+.bar-t{position:absolute;top:0;height:52px;display:flex;align-items:center;font-size:24px;background:#000}
+</style></head><body><div id="cv"></div>
+<script src="../../js/next-icons50.js"></script>
+<script>
+const I=(n,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48"><path d="${NEXT50[n]}" fill="#A3AAB1" fill-rule="evenodd"/></svg>`;
+const row=(a,b,c,on)=>`<div class="o${on?' on':''}"><b>${a}</b><span>${b}</span><span>${c}</span></div>`;
+const S={
+ /* C1 회전 준비(P · 8:48) — 처음 가는 단지를 기사 기록으로 */
+ c1:{bg:'t0',cov:[630,88,634,520],x:656,w:564,
+  bar:[160,'1회전 · 처음 가는 단지 2곳'],
+  h:['중동 그린타운은','정문 밖에 세워요'],
+  rows:[['세울 곳','정문 밖','기록 14건',1],['지하 입구','높이 2.3 m','기록 11건'],['공동현관','경비실 옆 통로','기록 9건']],
+  ft:['기록','기사 5명이 남긴 기록이에요 · 11월 28일까지']},
+ /* C2 정차 묶음(P · 9:02) — 운전하는 동안 온 고객 메시지를 한 줄로 */
+ c2:{bg:'t3',cov:[300,88,940,543.5],x:323,w:897,
+  h:['운전하는 동안','요청이 2건 바뀌었어요'],
+  rows:[['805호','문 앞 대신 경비실에 맡겨 주세요','8:51',1],['1203호','벨은 누르지 말아 주세요','8:56',1]],
+  ft:['댓글','고객 메시지 2건을 줄였어요 · 원문은 폰에 있어요']}
+};
+const k=new URLSearchParams(location.search).get('s')||'c1',d=S[k],cv=document.getElementById('cv');
+cv.style.backgroundImage=`url(img/${d.bg}.png)`;
+const [cx,cy,cw,ch]=d.cov;
+cv.innerHTML=`<div class="cover" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px"></div>`+
+ (d.bar?`<div class="bar-t" style="left:${d.bar[0]}px;width:600px;color:#A3AAB1">${d.bar[1]}</div>`:'')+
+ `<div class="rp" style="left:${d.x}px;top:100px;width:${d.w}px;height:492px">
+  <p class="h"><span class="g">${d.h[0]}</span><br>${d.h[1]}</p>
+  <div class="ord" style="top:${d.rows.length>2?172:188}px">${d.rows.map(r=>row(...r)).join('')}</div>
+  <div class="ft">${I(d.ft[0],28)}${d.ft[1]}</div></div>`;
+/* NEXT 목업 체험용 맞춤: iframe 폭에 맞춰 1280×720 화면을 줄임 */
+const fitCv=()=>{cv.style.transformOrigin='0 0';cv.style.transform=`scale(${innerWidth/1280})`};addEventListener('resize',fitCv);fitCv();
+window.__ready=1;
+</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>@font-face{font-family:'Wanted Sans';src:url('../../fonts/WantedSans-Regular.ttf');font-weight:400}@font-face{font-family:'Wanted Sans';src:url('../../r18/fonts/WantedSans-Medium.ttf');font-weight:500}@font-face{font-family:'Wanted Sans';src:url('../../fonts/WantedSans-SemiBold.ttf');font-weight:600}html,body{margin:0;background:#000;overflow:hidden}text{font-family:'Wanted Sans'}canvas{position:relative;display:block;width:100vw;height:50vw}svg{position:absolute;left:0;top:0;display:block}
+/* 방향지시등 깜빡임 : 1분에 90번(켜짐 · 꺼짐 반반) */
+.bl{animation:bl .667s linear infinite}@keyframes bl{0%,49.9%{opacity:1}50%,100%{opacity:0}}.still .bl{animation:none}</style>
+<script>/* 목업 체험: 화면을 아래로 늘린 높이(800 기준). 위 800×400 배치는 그대로, 가운데 판·길만 아래로 이어짐 */window.__HE=+new URLSearchParams(location.search).get('he')||400;</script><script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script></head><body><svg id="bg" width="100%"></svg><svg id="rd" width="100%"></svg><canvas id="c" width="1600" height="800"></canvas><svg id="s" width="100%" viewBox="0 0 800 400"></svg><script src="../../js/next-icons50.js"></script><script type="module">
+/* NEXT 목업 체험용 r61(D 배치 · 쇼잉 B와 같은 판). 바깥(xp.js)은 예전처럼 CL.show(k, 값, 옵션)으로 부르고, 여기서 r61 장면 값으로 바꿔 그림 */
+import {make} from './scene.js';import {SC,FLOW,CV,hud,lead,BG} from './ui.js';
+const HE=window.__HE;for(const i of ['bg','rd'])document.getElementById(i).setAttribute('viewBox',`0 0 800 ${HE}`);document.getElementById('c').style.height=(HE/8)+'vw';
+const el=document.getElementById('s'),rd=document.getElementById('rd'),bg=document.getElementById('bg'),S=make(document.getElementById('c'),1.25),cv=CV.d;
+/* 바깥이 쓰는 예전 값 이름(ic · lab · n · u · spd · lim · g · ev · brake) */
+const ST={
+ idle:{n:'4.8',u:'km',spd:0,g:'P',still:1,ev:[]},
+ fork:{n:'300',u:'m',spd:82,lim:100,g:'D',ev:[[300]]},
+ drive:{n:'500',u:'m',spd:46,lim:50,g:'D',ev:[[500]]},
+ near:{n:'50',u:'m',spd:18,lim:30,g:'D',ev:[[50]]},
+ park:{spd:0,g:'P',still:1,ev:[]}};
+const C1=FLOW.k1.car,C3=FLOW.k3.car;
+const conv=(k,s)=>{const d=s.ev&&s.ev[0]?s.ev[0][0]:0;
+ if(k==='idle')return s.g==='P'?{...FLOW.k0,nav:{ic:'도착',seq:[['n',s.n],['u',s.u],['l','104동 앞'],['g','9:02 도착']]}}
+  :{...FLOW.k1,k:'idle',still:1,spd:0,ah:1,eff:null,lead:0,nav:{ic:'도착',seq:[['n',s.n],['u',s.u],['l','104동 앞'],['g','9:02 도착']]}};
+ if(k==='fork')return {...SC.cruise,k:'fork',ev:s.ev,spd:s.spd,lim:s.lim||100,warn:[],cc:0,sig:d<=300?'R':null,nav:{ic:'오른쪽 비스듬히',n:s.n,u:'m',lab:'중동IC'},car:C1};
+ if(k==='drive')return {...SC.turn,k:'drive',ev:s.ev,spd:s.spd,lim:s.lim||50,lanes:null,sig:d<=150?'R':null,ah:s.spd===0?1:0,brake:s.brake,nav:{ic:'우회전',n:s.n,u:'m',lab:'길주로'},car:C1};
+ if(k==='near')return {...FLOW.k3,k:'near',ev:s.ev,spd:s.spd,lim:s.lim||30,brake:s.brake,nav:{ic:'도착',seq:[['w','104동 앞'],['n',s.n],['u','m']]},car:C3};
+ return {...FLOW.k4}};
+const show=(k,s,o={})=>{const x=conv(k,s),p=S.draw(x.k,x,{...o,lanes:!!cv.lanes,fov:cv.fov,dy:cv.dy,dx:cv.dx,yT:cv.yT,yI:cv.yI});
+ bg.innerHTML=BG('d',x);const g=p.svg+lead(S.proj,x,cv.leadLab!==0);
+ rd.innerHTML=cv.clip?`<defs><clipPath id="cp"><rect x="${cv.clip[0]}" y="0" width="${cv.clip[1]-cv.clip[0]}" height="${HE}"/></clipPath></defs><g clip-path="url(#cp)">${g}</g>`:g;
+ el.innerHTML=hud('d',x,p,S.proj)};
+/* iframe 폭에 맞춘 해상도로 그림(작은 화면에 큰 버퍼를 줄여 넣으면 선이 깨짐) */
+let last=['idle',ST.idle];const show2=(k,s,o)=>{last=[k,s,o];show(k,s,o)};
+const pr=()=>Math.max(.5,Math.min(2.5,innerWidth*devicePixelRatio/800));
+addEventListener('resize',()=>{S.renderer.setPixelRatio(pr());S.renderer.setSize(800,HE,false);show(...last)});
+await S.load;S.renderer.setPixelRatio(pr());S.renderer.setSize(800,HE,false);show('idle',ST.idle);window.CL={show:show2,ST};window.ready=1;
+</script></body></html>

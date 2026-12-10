@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>M2 · T1 평소 주행</title>
+<link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/road3d9.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/scene9.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/os.js"></script>
+</head><body><div id="cv"></div>
+<script>
+/* r9 c1a3a 「city」 칸과 같은 지도: 상동 OSM 어두운 렌더(NextR6Center.drive)를 38° 눕혀 진행 방향 위로, 폭만 화면 전체로 */
+OS.build({ mode: 'drive', gear: 'D', time: '9:00', mid: '다음 정차 104동 앞 · 580 m · 9:02 도착', split: 1,
+  nav(el, w, h) {
+    /* r12: 실제 경로(순환서로 → 길주로 우회전)를 r9와 같은 38° 눕힘 · 같은 어두운 색으로. 꺾이는 곳이 화면 안에 보이게 */
+    const IH = Math.round(h * 1.9), IW = Math.round(w * 2.0), dx = (IW - w) / 2, cxi = w * .46 + dx, S = CMap.LEN - 580;
+    el.insertAdjacentHTML('beforeend', `<div class="fill" style="overflow:hidden"><div class="ci" style="position:absolute;left:${-dx}px;top:${h - IH + 60}px;width:${IW}px;height:${IH}px;transform-origin:${cxi}px ${IH * .86}px;transform:perspective(1100px) rotateX(38deg)"></div></div>
+      <div class="fill" style="background:linear-gradient(#0A0B0C,rgba(10,11,12,0) 16%);pointer-events:none"></div>`);
+    const box = el.querySelector('.ci');
+    const r = CMap.render(box, { theme: 'night', W: IW, H: IH, mode: 'top', s: S, z: 1.32, cx: cxi, cy: IH * .86, autoLabels: false, ribbon: { from: S, to: CMap.LEN, px: 11, eps: 4, halo: 4 } });
+    const q = r.prj(CMap.D.stop), dot = document.createElement('i'); dot.style.cssText = `position:absolute;left:${q[0]}px;top:${q[1]}px;width:1px;height:1px`; box.appendChild(dot);
+    const db = dot.getBoundingClientRect(), eb = el.getBoundingClientRect(), px = db.left - eb.left, py = db.top - eb.top;
+    el.insertAdjacentHTML('beforeend', `<div style="position:absolute;left:${px - 24}px;top:${py - 24}px;width:48px;height:48px;border-radius:24px;background:#F3F5F6;color:#16191C;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #0E1012">${OS.I('도착', 26)}</div>` + OS.mapText(px + 66, py, '104동'));
+    const cx = w * .46, cy = h + 60 - IH * .14, tw = 62;
+    el.insertAdjacentHTML('beforeend', `<img class="truck" src="${'img/truck.png'}" style="left:${cx - tw / 2}px;top:${cy - tw * 1.3}px;width:${tw}px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.8))">`
+      + `<div class="turn" style="padding:22px 30px 26px"><div class="row" style="gap:16px">${OS.I('우회전', 80)}<div class="d">500<small>m</small></div></div><div class="to" style="font-size:24px;color:var(--on);margin-top:10px">길주로로 우회전해요</div></div>`);
+  }
+});
+</script></body></html>

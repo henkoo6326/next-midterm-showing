@@ -1,0 +1,99 @@
+/* r9 센터 공통 — 새 크기 단계(00_크기기준.md 4장)
+   글 4단계: N 56 숫자 · H 32 판단 글(한 줄) · B 24 본문(주행 중 하한) · S 20 정차 전용 보조
+   누를 곳: 업무 버튼 보이는 높이 56(누르는 범위 76) · 기본 기능 칸 56 × 56(누르는 범위 76, 피치 100) · 아이콘 32 / 24 */
+@font-face { font-family: 'Wanted Sans'; src: url('../../../fonts/WantedSans-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Wanted Sans'; src: url('../../../fonts/WantedSans-SemiBold.ttf'); font-weight: 600; }
+:root { --bg: #0A0B0C; --pnl: #141618; --cell: #1E2124; --t1: #F3F5F6; --t2: #A3AAB1; --off: #4A4F55; --point: #FFD400; --onpoint: #16191C;
+  --route: #FFD400; --red: #E5322D; --redt: #F04A40; --line: rgba(243,245,246,.08); --edge: #80878E; --sign: #0B6B46;
+  /* 반경 3단(사용자 2026-12-03 「각진 컨셉, 반경 통일」): r1 4 작은 요소(칩 · 표지판 · 지도 위 차) · r2 8 누르는 것(업무 버튼 · 기본 기능 칸) · r3 12 판 가족
+     판 · 카드는 반경 대신 상자 깎임 = 반경 × 3 → 큰 판 36(12 × 3) · 카드 · 작은 상자 24(8 × 3). 알약 · 원형 버튼 없음 */
+  --r1: 4px; --r2: 8px; --r3: 12px;
+  --N: 56px; --H: 32px; --B: 24px; --S: 20px; --hit: 76px; --plate: 56px; --pitch: 100px; --ic: 32px; --ic2: 24px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { font-family: 'Wanted Sans', 'Apple SD Gothic Neo', sans-serif; letter-spacing: -0.02em; word-break: keep-all; -webkit-font-smoothing: antialiased; color: var(--t1); }
+.cv { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); font-feature-settings: 'tnum'; }
+
+/* 글 단계 */
+.tN { font-size: var(--N); line-height: 56px; font-weight: 600; letter-spacing: -0.04em; }
+.tH { font-size: var(--H); line-height: 40px; font-weight: 600; }
+.tB { font-size: var(--B); line-height: 32px; }
+.tS { font-size: var(--S); line-height: 28px; }
+.t2 { color: var(--t2); }
+.b6 { font-weight: 600; }
+.nw { white-space: nowrap; }
+
+/* 위 줄: top 8 · h 40 */
+.st { position: absolute; top: 8px; height: 40px; display: flex; align-items: center; font-size: var(--B); line-height: 32px; white-space: nowrap; }
+.gear { display: flex; gap: 12px; color: var(--off); } .gear .on { color: var(--t1); font-weight: 600; }
+.st .mid { flex: 1; text-align: center; color: var(--t2); } .st .mid b { color: var(--t1); font-weight: 600; }
+.st .rt { display: flex; align-items: center; justify-content: flex-end; gap: 20px; color: var(--t2); }
+.st .cn { display: inline-flex; align-items: center; gap: 8px; }
+
+/* 판(실루엣은 motif9.js 가 clip-path + 선으로) */
+.pn { position: absolute; background: var(--pnl); overflow: hidden; }
+
+/* 기본 기능: 누르는 범위 .hit(76) 안 가운데에 보이는 판 .pl(56) */
+.dock { position: absolute; display: flex; flex-direction: column; align-items: center; }
+.hit { width: var(--hit); height: var(--hit); display: grid; place-items: center; flex: none; position: relative; }
+.hit .pl { width: var(--plate); height: var(--plate); border-radius: var(--r2); background: var(--cell); display: grid; place-items: center; color: var(--t1); }
+.hit .pl svg { display: block; }
+.hit.on .pl { color: var(--point); }
+.dock .gap { flex: none; height: calc(var(--pitch) - var(--hit)); }
+.dock .tv { font-size: var(--B); line-height: 32px; font-weight: 600; text-align: center; white-space: nowrap; }
+.dock .tv small { font-size: var(--B); font-weight: 400; color: var(--t2); }
+/* 누르는 범위 보기(?hit=1): 점선 76 상자 */
+.showhit .hit::after { content: ''; position: absolute; inset: 0; border: 1px dashed rgba(255,212,0,.55); border-radius: var(--r1); }
+.showhit .bt::after { content: ''; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; border: 1px dashed rgba(255,212,0,.55); border-radius: var(--r1); }
+
+/* 업무 버튼: 보이는 높이 56 · 누르는 범위 76(위아래 10) */
+.bt { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 56px; min-width: 200px; padding: 0 24px; border-radius: var(--r2);
+  background: var(--point); color: var(--onpoint); font-size: var(--B); font-weight: 600; white-space: nowrap; margin: 10px 0; }
+.bt svg { display: block; }
+
+/* 고속도로 녹색 표지(조사.md 1-3 · 2.3.8: 녹색 판 · 흰 글 · 화살표 색 = 유도선 색) */
+.gs { position: absolute; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-radius: var(--r1); background: linear-gradient(#0E7550, var(--sign) 60%, #095A3B);
+  box-shadow: inset 0 0 0 2px rgba(243,245,246,.92), inset 0 0 0 4px var(--sign), 0 10px 18px rgba(0,0,0,.55); color: #F3F5F6; font-weight: 600; white-space: nowrap; }
+.gs .ar { display: inline-flex; }
+
+/* 표지 문(트러스 보 · 기둥) */
+.gantry { position: absolute; z-index: 4; }
+.gantry .beam { position: absolute; }
+.gantry .post { position: absolute; background: linear-gradient(90deg, #2B2F33, #4A5056 45%, #2B2F33); }
+/* 3D 판 가장자리 누름(깊이) */
+.vig::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(120% 90% at 50% 70%, rgba(10,11,12,0) 55%, rgba(10,11,12,.55) 100%); }
+
+/* 주행 판단 묶음: 화살 + N 숫자 + 단위 / H 판단 글 / B 보조 */
+.tbt .r1 { display: flex; align-items: center; gap: 12px; }
+.tbt .r1 .ic { display: inline-flex; }
+.tbt .r1 .u { font-size: var(--B); color: var(--t2); align-self: flex-end; margin: 0 0 4px -4px; }
+.tbt .r2 { margin-top: 8px; white-space: nowrap; }
+.tbt .r3 { margin-top: 12px; color: var(--t2); white-space: nowrap; }
+
+/* 정차(T3) 묶음 — 판단(N 숫자 · H 곳) · 업무 버튼 · 동 순서 · 메모 */
+.jd .k { font-size: var(--B); line-height: 32px; color: var(--t2); white-space: nowrap; }
+.jd .v { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+.jd .v b { font-size: var(--N); line-height: 60px; font-weight: 600; letter-spacing: -0.04em; }
+.jd .v span { font-size: var(--B); color: var(--t2); }
+.jd .to { font-size: var(--H); line-height: 40px; font-weight: 600; white-space: nowrap; margin-top: 2px; }
+.jd .s { font-size: var(--S); line-height: 28px; color: var(--t2); white-space: nowrap; margin-top: 4px; }
+.ls h2 { font-size: var(--B); line-height: 32px; font-weight: 600; white-space: nowrap; }
+.ls ul { list-style: none; margin-top: 4px; }
+.ls li { padding: 10px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; }
+.ls li b { font-size: var(--B); line-height: 32px; font-weight: 600; white-space: nowrap; }
+.ls li span { font-size: var(--S); line-height: 28px; color: var(--t2); white-space: nowrap; }
+.ls li span.f { grid-column: 2; }
+.ls li.nx b { color: var(--t2); font-weight: 400; }
+.nxs { display: flex; align-items: center; gap: 8px; font-size: var(--S); line-height: 28px; color: var(--t2); white-space: nowrap; }
+.nxs .ng { display: inline-flex; color: var(--redt); }
+.nxs em { font-style: normal; color: var(--redt); font-weight: 600; }
+.memo { position: absolute; overflow: hidden; background: #0E1012; }
+.memo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.62); }
+.memo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(10,11,12,0) 30%, rgba(10,11,12,.92) 100%); z-index: 1; }
+.memo .tx { position: absolute; left: 20px; right: 16px; bottom: 16px; z-index: 2; }
+.memo .tx p { font-size: var(--S); line-height: 28px; color: var(--t2); }
+.memo .tx b { display: block; font-size: var(--B); line-height: 32px; font-weight: 600; }
+/* 지도 위 표시: 걷는 거리 칩 · 동 이름 */
+.mk { position: absolute; z-index: 6; }
+.chip { transform: translate(-50%, -50%); padding: 0 12px; border-radius: var(--r1); background: var(--t1); color: var(--bg); font-size: var(--B); font-weight: 600; line-height: 32px; white-space: nowrap; }
+.blabel { transform: translate(-50%, -50%); font-size: var(--B); font-weight: 600; color: var(--t1); white-space: nowrap; text-shadow: 0 0 6px #0A0B0C, 0 0 2px #0A0B0C; }

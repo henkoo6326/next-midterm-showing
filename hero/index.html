@@ -131,9 +131,13 @@
     .btn{transition:none}
     .get.loading .ring circle.prog{animation-duration:.01s}
   }
+  /* 12-10 화이트 모드 : 부모 페이지가 html.w면 바탕만 밝게 */
+  html.lt,html.lt body{background:#F5F5F5}
+  html.lt .left{background:#EBEBEB}
 </style>
 </head>
 <body>
+<script>try{if(parent.document.documentElement.classList.contains('lt'))document.documentElement.classList.add('lt')}catch(e){}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
     <!-- 카드 자리에만 굴절 맵을 깔고 나머지는 그대로 (x·y·크기는 스크립트가 카드에 맞춤) -->

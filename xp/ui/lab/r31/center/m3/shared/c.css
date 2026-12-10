@@ -1,0 +1,142 @@
+/* r11 C 「카드 OS + 기능하는 홈」 — 진검정 바탕 · 밝은 카드 두 장 · 아래 독 */
+@font-face { font-family: 'Wanted Sans'; src: url('../../../../fonts/WantedSans-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Wanted Sans'; src: url('../../../../fonts/WantedSans-SemiBold.ttf'); font-weight: 600; }
+:root {
+  --bg: #000000; --card: #F5F5F1; --ink: #16191C; --ink2: #6B7681; --ink3: #9AA1A8;
+  --on: #F3F5F6; --on2: #A3AAB1; --off: #4A4F55; --y: #FFD400; --red: #E5322D;
+  --R: 32px; --gap: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #2A2C2E; }
+body { font-family: 'Wanted Sans', 'Apple SD Gothic Neo', sans-serif; letter-spacing: -0.02em; word-break: keep-all; -webkit-font-smoothing: antialiased; color: var(--ink); }
+#cv { position: relative; width: 1280px; height: 720px; background: var(--bg); overflow: hidden; color: var(--ink); }
+
+/* 위 상태 줄 */
+.bar { position: absolute; left: 0; top: 0; width: 1280px; height: 52px; display: flex; align-items: center; padding: 0 28px; color: var(--on); }
+.gear { display: flex; gap: 14px; font-size: 24px; font-weight: 600; color: var(--off); }
+.gear b { color: var(--on); font-weight: 600; }
+.drag-on .bar .mid { color: var(--y); }
+.bar .mid { margin-left: 28px; font-size: 24px; color: var(--on2); }
+.bar .right { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 24px; color: var(--on2); }
+.bar .right .t { color: var(--on); font-weight: 600; }
+.bar svg { display: block; }
+.drive .bar .gear, .drive .bar .mid, .drive .bar .right { font-size: 24px; }
+
+/* 카드 */
+.card { position: absolute; top: 60px; height: 572px; overflow: hidden; background: var(--card); }
+.card.nav { background: #ECEBE4; }
+.card .fill { position: absolute; inset: 0; }
+
+/* 손잡이 (상자 틀 윗변 홈 = 두 카드 사이 ▼ + 걸이) */
+.seam { position: absolute; top: 52px; width: 104px; height: 120px; pointer-events: none; }
+.seam .tab { position: absolute; left: 50%; top: 18px; width: 16px; height: 64px; margin-left: -8px; border-radius: 3px; background: var(--y); }
+.seam .hit { position: absolute; left: 50%; top: 10px; width: 76px; height: 80px; margin-left: -38px; }
+.seam.drag .tab { width: 22px; margin-left: -11px; height: 84px; top: 12px; box-shadow: 0 0 0 5px rgba(255, 212, 0, .28); }
+.seam .arr { position: absolute; top: -40px; color: var(--y); }
+.seam .arr.l { left: 2px; } .seam .arr.r { right: 2px; }
+.seam.drag .tab { top: -4px; height: 100px; }
+.snaps { position: absolute; left: 16px; right: 16px; top: 640px; height: 6px; }
+.snaps i { position: absolute; top: 0; width: 6px; height: 6px; border-radius: 3px; background: var(--off); margin-left: -3px; }
+.snaps i.on { background: var(--y); width: 26px; margin-left: -13px; }
+
+/* 독 */
+.dock { position: absolute; left: 0; top: 648px; width: 1280px; height: 72px; display: flex; align-items: center; padding: 0 20px 0 28px; color: var(--on); }
+.dock .it { height: 72px; min-width: 76px; display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+.dock .it .s { font-size: 20px; color: var(--on2); }
+.drive .dock .it .s { font-size: 24px; }
+.dock .it .n { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.dock .it .n sup { font-size: 18px; vertical-align: 10px; margin-left: 1px; }
+.dock .it .s.on { color: var(--y); }
+.dock .it.dim { color: var(--off); }
+.dock .it.dim .s { color: var(--off); }
+.dock .sep { width: 1px; height: 28px; background: #26292C; margin: 0 6px; }
+.dock .temp .pm { color: var(--on2); }
+.dock .right { margin-left: auto; display: flex; align-items: center; }
+
+/* 업무 카드 글 */
+.w { position: absolute; inset: 0; padding: 36px 40px; }
+.k { font-size: 24px; color: var(--ink2); }
+.drive .k { font-size: 24px; }
+.big { font-weight: 600; letter-spacing: -0.035em; line-height: 1.0; }
+.h { font-size: 44px; line-height: 1.3; letter-spacing: -0.03em; font-weight: 600; }
+.h .g { color: var(--ink2); font-weight: 400; }
+.row { display: flex; align-items: center; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 12px; height: 76px; padding: 0 30px; border-radius: 38px; background: var(--y); color: #16191C; font-size: 24px; font-weight: 600; }
+.art { position: absolute; color: var(--ink); }
+.art svg { display: block; }
+
+/* 내비 카드 위 안내판 (지도 위 검정 판 하나) */
+.turn { position: absolute; left: 20px; top: 20px; background: var(--ink); color: var(--on); border-radius: 22px; padding: 20px 26px 22px; }
+.turn .d { font-size: 96px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.turn .d small { font-size: 44px; margin-left: 4px; }
+.turn .to { font-size: 24px; color: var(--on2); margin-top: 8px; }
+.truck { position: absolute; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .28)); }
+.pin { position: absolute; transform: translate(-50%, -100%); }
+
+/* r11 C 라운드 3 — 틀 정리 */
+.aux { position: absolute; display: flex; align-items: center; gap: 16px; font-size: 24px; color: var(--ink); white-space: nowrap; }
+.aux span { display: inline-flex; align-items: center; gap: 8px; }
+.aux .g { color: var(--ink2); }
+.aux i.sep1 { display: block; width: 1px; height: 22px; background: #CFCDC6; }
+.mtxt { position: absolute; transform: translate(-50%, -50%); font-weight: 600; color: var(--ink); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 0 6px #fff; }
+.lanes2 { display: flex; gap: 10px; margin-top: 18px; }
+.lanes2 span { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #5E646B; width: 40px; }
+.lanes2 span.on { color: var(--on); }
+.lanes2 span i { display: block; width: 32px; height: 3px; border-radius: 2px; background: transparent; }
+.lanes2 span.on i { background: var(--y); }
+
+/* 밤 판: 카드 #1A1C1F · 글 흰색 · 노랑 그대로 */
+#cv.night { --card: #1B1E21; --ink: #F3F5F6; --ink2: #A3AAB1; --ink3: #6B7178; }
+#cv.night .aux i.sep1 { background: #3A3E43; }
+#cv.night .mtxt { color: #F3F5F6; text-shadow: 0 0 3px #131A16, 0 0 3px #131A16, 0 0 6px #131A16, 0 0 6px #131A16; }
+#cv.night .turn { background: #2A2E33; color: #F3F5F6; }
+
+/* r11 M — 합친 안 */
+.card .rim { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 5; }
+.turn { border-radius: 24px; corner-shape: superellipse(1.5); }
+@supports not (corner-shape: bevel) { .turn { border-radius: 22px; } }
+#cv.night .card.nav { background: #0E1012; }
+
+/* 밤: 큰 아이콘은 흰 획 대신 회색 — 「45 m」보다 먼저 보이지 않게 */
+#cv.night .art { color: #4A4F55; }
+
+/* 라운드 7 — 손잡이: 노랑 알약 + 작은 ↔ 두 화살(끌 수 있다는 표시), 홈 쐐기 바닥에 걸침 */
+.seam .tab { top: 26px; width: 48px; height: 36px; margin-left: -24px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 0; color: #16191C; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.seam .tab svg { display: block; }
+.seam.drag .tab { top: 22px; width: 60px; height: 44px; margin-left: -30px; border-radius: 22px; box-shadow: 0 0 0 5px rgba(255, 212, 0, .28), 0 2px 6px rgba(0,0,0,.35); }
+.seam.drag .tab svg { width: 20px; height: 20px; }
+
+/* M2 — r9 어두운 품질: 베젤 #000 · 지도 #0E1012(차 14) · 업무 카드 #1B1E21(차 30) */
+#cv.night .art { color: #F3F5F6; }
+#cv.night .turn { background: #121416; box-shadow: none; }
+/* r9 고속도로 녹색 표지 · 표지 문(r9/center/shared/r9.css 55~62행) */
+.gs { position: absolute; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-radius: 4px; background: linear-gradient(#0E7550, #0B6B46 60%, #095A3B);
+  box-shadow: inset 0 0 0 2px rgba(243,245,246,.92), inset 0 0 0 4px #0B6B46, 0 10px 18px rgba(0,0,0,.55); color: #F3F5F6; font-weight: 600; white-space: nowrap; }
+.gs .ar { display: inline-flex; }
+.gantry { position: absolute; z-index: 4; }
+.gantry .beam { position: absolute; }
+.gantry .post { position: absolute; background: linear-gradient(90deg, #2B2F33, #4A5056 45%, #2B2F33); }
+
+/* r25: 클러스터와 같은 숫자 굵기 */
+@font-face { font-family: 'Wanted Sans'; src: url('../../../../r18/fonts/WantedSans-Medium.ttf'); font-weight: 500; }
+.big, .turn .d, .h { font-weight: 500; }
+.turn .d small, .big span { font-weight: 400; color: #868D94; }
+
+/* r12 M3 */
+.btn.b56 { height: 60px; padding: 0 26px; border-radius: 30px; position: relative; }
+.btn.b56::after { content: ''; position: absolute; inset: -8px 0; }
+#cv .art.soft path { fill: #6A7178; }
+.pic { position: absolute; inset: 0; }
+.pic img { position: absolute; right: 0; top: 0; height: 100%; width: 76%; object-fit: cover; object-position: 58% 50%; filter: brightness(.62) saturate(.75); }
+.pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #1B1E21 24%, rgba(27,30,33,.86) 46%, rgba(27,30,33,.1) 74%), linear-gradient(0deg, rgba(14,16,18,.7), rgba(14,16,18,0) 34%); }
+.memo { position: absolute; right: 44px; bottom: 40px; display: flex; gap: 10px; align-items: center; font-size: 24px; font-weight: 600; color: #F3F5F6; }
+.ord { position: absolute; left: 40px; right: 40px; top: 366px; }
+.ord .o { display: grid; grid-template-columns: 120px 1fr 1fr; align-items: center; height: 56px; font-size: 24px; color: #A3AAB1; box-shadow: 0 1px 0 #2E3236; }
+.ord .o b { font-weight: 600; } .ord .o.on, .ord .o.on b { color: #F3F5F6; } .ord .o:last-child { box-shadow: none; }
+
+/* 12-10 (r62와 같게) : 갈 길 안내판 = 노란 바탕 #FFD400 + 글·아이콘 #191919 */
+.turn, #cv.night .turn { background: #FFD400 !important; color: #191919 !important; box-shadow: none !important; }
+.turn *, #cv.night .turn * { color: #191919 !important; }
+.turn .lanes2 span { color: rgba(25,25,25,.4) !important; }
+.turn .lanes2 span.on { color: #191919 !important; }
+.turn .lanes2 span.on i { background: #191919 !important; }

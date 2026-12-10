@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r61 · 주변 · 후진 카메라 (센터 틀)</title>
+<style>html,body{margin:0;overflow:hidden;background:#000!important}#cv{transform-origin:0 0}</style><link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/optic.js"></script><script src="shared/os.js"></script>
+<script src="shared/north.js"></script><script src="shared/r61geo.js"></script><script src="shared/t0map.js"></script><script src="shared/r61.js"></script>
+</head><body><div id="cv"></div>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'b', I = OS.I;
+if (Q.has('fit')) { const f = () => document.getElementById('cv').style.transform = `scale(${innerWidth / 1280})`; addEventListener('resize', f); f(); }
+
+/* 후진(R) — 센터 틀 그대로 : 카메라 = 지도 자리(같은 카드 모양 · 깎임), 노랑 = 갈 길(두 바퀴 자리), 위에서 본 탑차 = NEXT 획 4 · ↗↙ 깎임 + 평평한 칸
+   사진 : 12-09 MJ NXRC-4_2 낮 · 공동현관 앞 연석 · 볼라드, 뒤 카메라 높이 · 광각으로 새로 뽑음(rearcam3.jpg). 연석 밑 = 0.8 m 자리(0.5 m · 1 m 눈금 사이)
+   거리 0.8 · 0.9 · 1.0 m는 예시. PV5 카고 = 후방 모니터 · 후방 주차 충돌방지 보조(기아 카탈로그) → 뒤 센서 셋만 그림 */
+const AMB = '#FFA41C', FACE = '#2C3035', INK = '#F3F5F6', LAB = V === 'a';   // 나(확정) : 눈금 글 · 「뒤 가운데까지」 뺌
+/* 위에서 본 탑차 + 뒤 센서 칸 : viewBox 48 × 64, 차 몸 = 획 4 · 오른쪽 위 ↗ · 왼쪽 아래 ↙ 깎임(상자 틀과 같은 규칙) */
+function top3(z, near = [.55, 1, .55]) {
+  const o = 'M13 14H29L35 20V42H19L13 36Z', i = 'M17 18H27.34L31 21.66V38H20.66L17 34.34Z';   // 짐칸(상자 틀) — 획 4 · ↗↙ 깎임
+  const wind = 'M16 3H29L32 6V12H16Z M11 8H14.5V11H11Z M33.5 8H37V11H33.5Z';   // 운전칸 + 양쪽 거울   // 운전칸 : 짐칸보다 좁은 꽉 찬 면, 앞(위)이 ↗ 깎임
+  // 칸 : 가까운 줄(사다리꼴) · 먼 줄, 셋으로 나눔. 바깥으로 갈수록 조금 넓어짐(센서 퍼짐)
+  const row = (y0, y1, a0, a1, b0, b1) => [0, 1, 2].map(k => { const g = 1.2, t = (x0, x1, j) => x0 + (x1 - x0) * j / 3;
+    const p = [[t(a0, a1, k) + (k ? g / 2 : 0), y0], [t(a0, a1, k + 1) - (k < 2 ? g / 2 : 0), y0], [t(b0, b1, k + 1) - (k < 2 ? g / 2 : 0), y1], [t(b0, b1, k) + (k ? g / 2 : 0), y1]];
+    return 'M' + p.map(q => q[0].toFixed(2) + ' ' + q[1]).join('L') + 'Z'; });
+  const R1 = row(44, 51, 12, 36, 10, 38), R2 = row(53, 60, 9.4, 38.6, 7, 41);
+  return `<svg width="${z * 48 / 64}" height="${z}" viewBox="0 0 48 64" aria-hidden="true" style="display:block;overflow:visible">
+    <path d="${o}" fill="${FACE}"/><path d="${o}${i}" fill="${INK}" fill-rule="evenodd"/><path d="${wind}" fill="${INK}"/>
+    ${R1.map((d, k) => `<path d="${d}" fill="${near[k] ? AMB : FACE}" fill-opacity="${near[k] || 1}"/>`).join('')}${R2.map(d => `<path d="${d}" fill="${FACE}"/>`).join('')}</svg>`;
+}
+/* 바닥 안내선 : 사진 좌표(1248 × 572, 원본 2496 × 1144의 반)에서 그림 → 카드에 사진과 같은 slice로 얹음
+   거리 d(m) → 화면 y : 150 + 306.8 / (d + 0.627)  (연석 0.8 m = y 364를 사진에서 잼). 가로 : 624 + X · 440 / (d + 0.627) */
+function guide() {
+  // rearcam3 (1680×720) 바닥에 맞춤 : 소실점 ≈ (840, 220) · 범퍼 바로 뒤 y 600 · 연석 밑 y 395 = 0.8 m
+  const W = 1680, H = 720, cx = 840, cy = 360, HZ = 220, D0 = .683, B = 259.5, CH = .7;
+  const Y = d => HZ + B / (d + D0), S = d => (B / CH) / (d + D0);
+  const bar = (x, y) => { const nx = (x - cx) / (W / 2); return [cx + (x - cx) * (1 - .04 * nx * nx), cy + (y - cy) * (1 - .12 * nx * nx)]; };  // 사진과 같은 통 휨(약하게)
+  const off = d => .07 * d * d;                       // 핸들 오른쪽 : 뒤로 갈수록 오른쪽(보도 가운데 쪽)
+  const P = (X, d) => bar(cx + (X + off(d)) * S(d), Y(d));
+  const D = []; for (let d = .02; d <= 2.3; d += .04) D.push(d);
+  const lane = s => { const a = D.map(d => P(s * .95 - .017, d)), b = D.map(d => P(s * .95 + .017, d)).reverse();   // 폭 3.4 cm 띠(원근)
+    return 'M' + a.concat(b).map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z'; };
+  const tick = (d, c, w = .26) => [-1, 1].map(s => { const q = [[s * .95, d - .025], [s * (.95 - w), d - .025], [s * (.95 - w), d + .025], [s * .95, d + .025]].map(([X, dd]) => P(X, dd));
+    return `<path d="M${q.map(v => v[0].toFixed(1) + ' ' + v[1].toFixed(1)).join('L')}Z" fill="${c}" stroke="#0E1012" stroke-width="3.4" paint-order="stroke"/>`; }).join('');
+  const lab = (d, t) => { const p = P(.95, d); return `<text x="${(p[0] + 18).toFixed(1)}" y="${(p[1] + 8).toFixed(1)}" font-size="28" font-weight="600" fill="${INK}" stroke="#0E1012" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${t}</text>`; };
+  return `<svg class="gd" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+    <g font-family="Wanted Sans">${[-1, 1].map(s => `<path d="${lane(s)}" fill="#FFD400" stroke="#0E1012" stroke-width="4" paint-order="stroke"/>`).join('')}
+    ${tick(.5, AMB)}${tick(1, INK)}${tick(2, INK, .18)}${LAB ? lab(1, '1 m') + lab(2, '2 m') : ''}</g></svg>`;
+}
+const cam = (st = '') => `<div class="rc rc2" style="${st}"><img src="img/rearcam3.jpg" alt="">${guide()}</div>`;
+
+if (V === 'a') {
+  /* 가 · 정차 틀 두 장 : 카메라 = 지도 칸, 오른쪽 카드 = T6처럼 제목 · 큰 숫자 · 큰 그림 */
+  R61.page({ mode: 'park', gear: 'R', time: '14:29', mid: '3회전 · 205동 앞', split: .6, dockOn: '주변',
+    nav: (el, w, h) => { el.innerHTML = cam(); },
+    work: (el, w, h) => { el.innerHTML = `<div class="w" style="padding:36px 44px"><div class="h"><span class="g">205동 공동현관 앞</span><br>뒤가 가까워요</div>
+      <div class="big" style="font-size:96px;margin-top:100px;color:${AMB}">0.8<span style="font-size:44px;margin-left:8px">m</span></div>
+      <div class="k" style="margin-top:14px">가운데까지</div>
+      ${OS.aux(['<span class="g">왼쪽 0.9 m</span>', '<span class="g">오른쪽 1.0 m</span>'], 'left:44px;bottom:44px')}</div>
+      <div class="art" style="right:40px;top:196px">${top3(272)}</div>`; } });
+} else {
+  /* 나 · 움직이는 틀 한 장 : 주행(D) 화면처럼 카메라 풀폭 + 왼쪽 위 판 하나(530 m 판과 같은 판) */
+  R61.page({ mode: 'park', gear: 'R', time: '14:29', mid: '3회전 · 205동 앞', split: 1, dockOn: '주변',
+    nav: (el, w, h) => { el.innerHTML = cam() + `<div class="turn rv"><div class="art2">${top3(148)}</div><div class="d" style="color:${AMB}">0.8<small>m</small></div></div>`; } });
+}
+</script></body></html>

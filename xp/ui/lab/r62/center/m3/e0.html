@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r61 · E0 배터리 부족</title>
+<style>html,body{margin:0;overflow:hidden;background:#000!important}#cv{transform-origin:0 0}</style><link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/optic.js"></script><script src="shared/os.js"></script>
+<script src="shared/north.js"></script><script src="shared/r61geo.js"></script><script src="shared/t0map.js"></script><script src="shared/r61.js"></script>
+</head><body><div id="cv"></div>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'b', G = R61GEO, I = OS.I;
+if (Q.has('fit')) { const f = () => document.getElementById('cv').style.transform = `scale(${innerWidth / 1280})`; addEventListener('resize', f); f(); }
+
+/* 14:08 정차 중(예시) : 주행 가능 64 km < 남은 길 72 km. 길 위 충전소 = OSM 길 실측(r61geo.js) */
+const PINS = [{ p: G.E[0], ic: '탑차', t: '' }, { p: G.EC, ic: '충전', t: '충전소', dx: -80 }, { p: G.E[G.E.length - 1], ic: '도착', t: '205동', dx: 70 }];
+const cmp = `<div class="cmp" style="margin-top:44px">
+  <span class="l">주행 가능</span><div class="tr"><i class="am" style="width:${(64 / 72 * 100).toFixed(1)}%"></i></div><b class="v am">64<small>km</small></b>
+  <span class="l">남은 길</span><div class="tr" style="overflow:visible;clip-path:none;background:none"><div class="tr"><i style="width:100%"></i></div><i class="mk" style="left:${(64 / 72 * 100).toFixed(1)}%"></i></div><b class="v">72<small>km</small></b></div>`;
+const A = (el, w, h) => { el.innerHTML = `<div class="w" style="padding:36px 44px"><div class="h"><span class="g">배터리가</span><br>8 km 모자라요</div>${cmp}
+  ${OS.aux(['충전소까지 1.2 km', '길에서 0.2 km 더', '40 %까지 10분'], 'left:44px;bottom:132px')}${R61.btn('충전소 들르기', '충전', 'left:44px;bottom:44px')}</div>`; };
+const B = (el, w, h) => { el.innerHTML = `<div class="w" style="padding:36px 44px"><div class="h"><span class="g">가는 길에</span><br>충전소에 들러요</div>
+  <div class="tl" style="margin-top:28px">
+   <div class="o"><span class="dot">${I('탑차', 24)}</span><span>지금 · 배터리 18 %</span><span class="r">64 km 갈 수 있어요</span></div>
+   <div class="o"><span class="dot on">${I('충전', 24)}</span><span><b>상동 급속 충전소</b> · 1.2 km</span><span class="r"><b>10분</b> · 40 %까지</span></div>
+   <div class="o"><span class="dot">${I('도착', 24)}</span><span><b>205동 앞</b> · 0.4 km</span><span class="r">14:28 도착</span></div></div>
+  ${OS.aux(['<span class="g">64 km로는 남은 72 km를 못 가요</span>'], 'left:44px;bottom:132px')}${R61.btn('충전소 들르기', '충전', 'left:44px;bottom:44px')}</div>`; };
+R61.page({ time: '14:08', mid: '3회전 · 정차 4 / 10', split: V === 'b' ? .44 : .38,
+  nav: (el, w, h) => { const i = G.E.findIndex(q => q[0] === G.EC[0] && q[1] === G.EC[1]); R61.NMAP(el, w, h, { route: G.E, legs: [G.E.slice(0, i + 1), G.E.slice(i)], pins: PINS, pad: [104, 72, 76, 72], lw: 8 }); }, work: V === 'b' ? B : A });
+
+</script></body></html>

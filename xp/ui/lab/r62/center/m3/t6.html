@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r61 · T6 회전 마감</title>
+<style>html,body{margin:0;overflow:hidden;background:#000!important}#cv{transform-origin:0 0}</style><link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/optic.js"></script><script src="shared/os.js"></script>
+<script src="shared/north.js"></script><script src="shared/r61geo.js"></script><script src="shared/t0map.js"></script><script src="shared/r61.js"></script>
+</head><body><div id="cv"></div>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'a', G = R61GEO, I = OS.I;
+if (Q.has('fit')) { const f = () => document.getElementById('cv').style.transform = `scale(${innerWidth / 1280})`; addEventListener('resize', f); f(); }
+
+/* 11:40 1회전 마지막 정차 끝 → 캠프 5.2 km(OSM 길 실측, 클러스터 K7 11:42 · 4.6 km와 이어짐). 미룸 · 전송 상태는 폰에(feedback : 센터 = 길과 지금 할 일 하나) */
+R61.page({ time: '11:40', mid: '1회전 · 정차 12 / 12', split: .47,
+  nav: (el, w, h) => R61.NMAP(el, w, h, { route: G.T6, pins: [{ p: G.T6[0], ic: '탑차', t: '' }, { p: G.T6[G.T6.length - 1], ic: '홈', t: '캠프', dx: -64 }], pad: [92, 90, 74, 90] }),
+  work: (el, w, h) => { el.innerHTML = `<div class="w" style="padding:36px 44px"><div class="h"><span class="g">1회전 12곳을 다 돌았어요</span><br>캠프로 돌아가요</div>
+    <div class="big" style="font-size:96px;margin-top:28px">5.2<span style="font-size:44px;margin-left:8px">km</span></div>
+    ${OS.aux(['11:55 도착', '2회전 정차 10곳'], 'left:44px;bottom:84px')}${OS.aux(['<span class="g">짐칸에 남은 상자 1개 · 805호 저녁 7시 이후</span>'], 'left:44px;bottom:44px')}</div>
+    <div class="art" style="right:-40px;bottom:110px">${OS.art('홈', 300)}</div>`; } });
+
+</script></body></html>

@@ -7,6 +7,8 @@
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="v.css">
 <link rel="stylesheet" href="b.css">
+<link rel="stylesheet" href="b_w.css">
+<script>/* 12-11 화이트(#F5F5F5) 기본, ?m=d 로 어두운 판 */if(new URLSearchParams(location.search).get('m')!=='d')document.documentElement.classList.add('lt')</script>
 <link rel="stylesheet" href="wheel/wheel.css">
 <link rel="stylesheet" href="hero/hero.css">
 </head>
@@ -67,6 +69,7 @@
 
 <section class="ch" id="drive">
  <div class="w sh"><div class="eb"><p class="no">06&ensp;Driving</p><h2>다음 갈림길 하나만 보여 주는 클러스터</h2></div><div class="sb"><p class="en">Hands stay on the&nbsp;wheel</p><p class="tx">달리는 동안엔 입력도 알림도 받지 않아요. 손은 운전대에 둔 채 레버와 버튼만 움직이고, 클러스터는 다음&nbsp;갈림길과 남은&nbsp;거리, 이&nbsp;차가 못 들어가는 입구만 보여&nbsp;줘요.</p></div></div>
+ <figure class="w xpf"><iframe src="xp/index.html?embed=1" title="차 안 실사 목업 체험" loading="lazy" scrolling="no"></iframe></figure>
  <figure class="w wbx">
   <p class="wlab" aria-live="polite"><span>01</span><b></b></p>
   <div class="wgrid">
@@ -257,5 +260,6 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
 // 첫 화면이 다 뜬 뒤 남은 lazy 이미지를 페이지 순서대로 넷씩 미리 받음 (느린 망에서 목업이 비어 보이지 않게)
 addEventListener('load',()=>{const q=[...document.querySelectorAll('img[loading="lazy"]')].filter(i=>!i.complete);let n=0;const go=()=>{while(n<4&&q.length){const i=q.shift();if(i.complete)continue;n++;const d=()=>{n--;go()};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});i.loading='eager'}};setTimeout(go,300)});
 </script>
+<script>addEventListener('message',e=>{const h=e.data&&e.data.xpH;if(!h)return;const f=document.querySelector('.xpf iframe');if(f&&e.source===f.contentWindow)f.style.height=h+'px'});</script>
 </body>
 </html>

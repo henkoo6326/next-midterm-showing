@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r61 · 주변 · 후진 카메라</title>
+<style>html,body{margin:0;overflow:hidden;background:#000!important}#cv{transform-origin:0 0}</style><link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/optic.js"></script><script src="shared/os.js"></script>
+<script src="shared/north.js"></script><script src="shared/r61geo.js"></script><script src="shared/t0map.js"></script><script src="shared/r61.js"></script>
+</head><body><div id="cv"></div>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'a', G = R61GEO, I = OS.I;
+if (Q.has('fit')) { const f = () => document.getElementById('cv').style.transform = `scale(${innerWidth / 1280})`; addEventListener('resize', f); f(); }
+
+/* 후진(R)이면 저절로, P에선 독 「주변」으로. PV5 카고 = 후방 모니터 · 후방 주차 충돌방지 보조(기아 카탈로그) → 뒤 카메라 + 뒤 센터 셋만, 앞 · 옆은 그리지 않음
+   사진 = 중동 그린타운 정문(폰 img/gate.jpg)을 광각 렌즈처럼 휘어 씀. 거리 0.8 m는 예시 */
+R61.page({ mode: 'park', gear: 'R', time: '10:06', mid: '후진 중', split: 1, dockOn: '주변',
+  nav: (el, w, h) => { const LW = 360, rx = LW + 16, rw = w - rx, BY = 286;
+    /* 왼쪽 : 위에서 본 탑차 + 뒤 센서 칸 셋(왼 · 가운데 · 오른). 가운데만 0.8 m(주황) */
+    const zone = (a0, a1, r0, r1, c) => { const P = (a, r) => [180 + r * Math.sin(a), BY + r * Math.cos(a)], f = n => n.map(v => v.toFixed(1)).join(' ');
+      return `<path d="M${f(P(a0, r0))}A${r0} ${r0} 0 0 0 ${f(P(a1, r0))}L${f(P(a1, r1))}A${r1} ${r1} 0 0 1 ${f(P(a0, r1))}Z" fill="${c}"/>`; };
+    const R1 = [[22, 48], [54, 80], [86, 112]], cols = i => i === 1 ? ['#24282C', '#FFA41C', '#24282C'] : ['#24282C', '#24282C', '#24282C'];
+    let z = ''; [[.7, .27], [.21, -.21], [-.27, -.7]].forEach(([a0, a1], i) => R1.forEach(([r0, r1], j) => z += zone(a0, a1, r0, r1, cols(i)[j])));
+    el.innerHTML = `<div class="fill" style="background:#0E1012;right:auto;width:${LW}px"><svg width="${LW}" height="${h}" viewBox="0 0 ${LW} ${h}" style="position:absolute;left:0;top:0">${z}</svg>
+      <img src="img/truck.png" style="position:absolute;left:${180 - 58}px;top:${BY - 200}px;width:116px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.8))">
+      <div style="position:absolute;left:0;width:${LW}px;top:${BY + 140}px;text-align:center"><span class="big" style="font-size:64px;color:#FFA41C">0.8<span style="font-size:28px;margin-left:6px">m</span></span></div></div>
+      <div class="rc" style="left:${rx}px;width:${rw}px"><img src="img/rearcam.jpg" alt="">${guide(rw, h)}<div class="chipc">${I('카메라', 26)}뒤</div></div>`; } });
+/* 안내선 : 바닥 위 차 폭 선 둘 + 0.5 m 빨강 · 1 m 주황 · 2 m 흰 가로 눈금. 원근 = 화면 아래 넓고 위로 좁음 */
+function guide(w, h) { const cx = w / 2, Y = d => h - 6 - (h * .62) * (1 - 1 / (1 + d * .55)), HW = d => (w * .37) / (1 + d * .55);
+  const seg = (d0, d1, c) => [-1, 1].map(s => `<path d="M${(cx + s * HW(d0)).toFixed(1)} ${Y(d0).toFixed(1)}L${(cx + s * HW(d1)).toFixed(1)} ${Y(d1).toFixed(1)}" stroke="${c}" stroke-width="6" stroke-linecap="butt"/>`).join('');
+  const tick = (d, c) => [-1, 1].map(s => `<path d="M${(cx + s * HW(d)).toFixed(1)} ${Y(d).toFixed(1)}H${(cx + s * (HW(d) - 46 / (1 + d * .4))).toFixed(1)}" stroke="${c}" stroke-width="6"/>`).join('');
+  return `<svg class="gd" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g opacity=".92">${seg(0, .5, '#E5322D')}${seg(.5, 1, '#FFA41C')}${seg(1, 2.2, '#F3F5F6')}${tick(.5, '#E5322D')}${tick(1, '#FFA41C')}${tick(2, '#F3F5F6')}</g></svg>`; }
+
+</script></body></html>

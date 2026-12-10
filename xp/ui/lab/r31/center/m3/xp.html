@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>NEXT 센터 · 목업 체험용</title>
+<style>html,body{margin:0;overflow:hidden;background:#000!important}#cv{transform-origin:0 0}</style><link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/os.js"></script>
+<script src="shared/north.js"></script>
+</head><body><div id="cv"></div>
+<script src="shared/ahead.js"></script><script src="shared/fork.js?v=1207b"></script><script>
+/* ?play=1 처음부터 끝까지(&from=초) · ?scene=t0|t3|t4|drag 멈춘 장면 · ?t=초 한 장면 */
+const Q = new URLSearchParams(location.search), sc = window.SCENE || Q.get('scene'), still = !!sc && !Q.has('play');
+const draw = FORK.init(Object.assign({}, still ? { still: 1 } : {}, sc === 'drag' ? { drag: 1, split: .3 } : {})), cv = document.getElementById('cv');
+const fit = () => { cv.style.transform = `scale(${innerWidth / 1280})`; }; addEventListener('resize', fit); fit();
+const go = t => draw(FORK.at(t));
+draw.ready.then(() => { window.__ready = 1; });
+const T0 = -FORK.TI, Z = FORK.T_ALL, at = { t0: T0, t3: FORK.T_PARK, drag: FORK.T_PARK, t4: Z };
+if (still) go(at[sc]);
+else if (!Q.has('play') || matchMedia('(prefers-reduced-motion: reduce)').matches) go(Q.has('t') ? +Q.get('t') : T0);
+else { const A = Q.has('from') ? +Q.get('from') : T0, T = Z - A + .6; let t0 = null; (function f(n) { if (t0 === null) t0 = n; const t = ((n - t0) / 1000) % T; go(Math.min(A + t, Z)); cv.style.opacity = Math.min(1, .15 + t / .35, Math.max(.15, (T - t) / .35)).toFixed(3); requestAnimationFrame(f); })(performance.now()); }
+window.__go = go;
+</script></body></html>

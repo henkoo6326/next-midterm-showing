@@ -1,0 +1,74 @@
+/* 12-10 화이트 모드 (b.html?m=w) : 바탕 #F5F5F5 · 판 #FFFFFF · 글 #191919 · 보조 #6B6B6B · 선 #DADADA
+   어두운 판(b.css)은 그대로 두고 html.lt 아래에서만 덮어씀 */
+html.lt{--bg:#F5F5F5;--bd:#FFFFFF;--tx:#191919;--sub:#6B6B6B;--line:#DADADA;color-scheme:light}
+html.lt body{background:var(--bg);color:var(--tx)}
+html.lt .sh p{color:#4A4A4A}
+html.lt .sh .en{color:#191919}
+html.lt .sh .tx{color:#3A3A3A}
+html.lt .pa,html.lt .band{background:#FFFFFF}
+/* 01 목소리 카드 : 흐린 따옴 → 화면에 들면 진하게 */
+html.lt .fq{background:#FFFFFF}
+html.lt .fq em{color:#ABABAB}
+html.lt .fq p{color:#B5B5B5}
+html.lt .fq.on p{color:#191919}
+/* 02 막대 · 03 따옴 줄 */
+html.lt .bh span{color:#6B6B6B}
+html.lt .bh span strong{color:#191919}
+html.lt .br li>span,html.lt .br em{color:#6B6B6B}
+html.lt .br i{background:#E2E2E2}
+html.lt .br .hl i{background:#191919}
+html.lt .br .hl em{color:#191919}
+html.lt .em .qq{color:#191919}
+html.lt .em .dl{border-left-color:#A8A8A8}
+html.lt .em p{color:#6B6B6B}
+/* 03 새는 걸음 판 */
+html.lt .gp{background:var(--bg)}
+html.lt .gp li{background:#FFFFFF}
+html.lt .gp li+li{box-shadow:-1px 0 0 var(--bg)}
+html.lt .gp .gb{color:#3A3A3A}
+html.lt .gp .gb b{color:var(--sub)}
+html.lt .gp li b{color:#191919}
+html.lt .gp li p{color:#6B6B6B}
+/* 숫자 판 */
+html.lt .ja li{background:#F0F0F0}
+html.lt .ja em{color:#191919}
+html.lt .ja li p{color:#3A3A3A}
+html.lt .ja .cap{color:#191919}
+html.lt .xr figcaption span,html.lt .xp figcaption{color:#4A4A4A}
+/* 1회전 시간 줄 */
+html.lt .xo::before{background:var(--line)}
+html.lt .xo .tx::before{background:var(--bg);box-shadow:0 0 0 1px #9A9A9A}
+html.lt .xo .t{color:#191919}
+html.lt .xo .tx>p:last-child{color:#4A4A4A}
+html.lt .xo .pb2 .ps{box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+/* 걸음 점 · 설명 */
+html.lt .stp button i,html.lt .vst button i{background:#D6D6D6}
+html.lt .vst button:not(.on):hover i{background:#9A9A9A}
+html.lt .vdesc{color:#4A4A4A}
+/* AI 말풍선 */
+html.lt .aisw .bb{background:#E9E9E9;color:#6B6B6B}
+html.lt .aisw button[aria-selected=true] .bb{background:#191919;color:#F5F5F5}
+html.lt .aisw button:not([aria-selected=true]):hover .bb{color:#191919}
+html.lt .xn>div{border-top-color:var(--line)}
+html.lt .xn p{color:#4A4A4A}
+/* 11 모티프 · 아이콘 */
+html.lt .mtf .gd{stroke:#EDEDED}
+html.lt .mtf .fr{stroke:#D6D6D6}
+html.lt .mtf .gl,html.lt .mtf .cl{stroke:#A8A8A8}
+html.lt .mtf .dm{fill:#C8C8C8}
+html.lt .mtf figcaption{color:#4A4A4A}
+/* 맨 위로 */
+html.lt .totop{background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--line);color:#191919}
+html.lt .totop:hover{background:#EDEDED}
+html.lt .hero.hero-app{background:var(--bg)}
+/* 1회전 : 밝은 휴대폰 화면이 흰 판에 묻히지 않게 판을 회색으로 */
+html.lt .xo .bd:not(.blk){background:#E8E8E8}
+html.lt .xo .pb2 .ps{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+/* 11 견본 : #F2F2F2 칸이 바탕에 붙지 않게 선 하나 */
+html.lt .sw span:nth-child(4){box-shadow:inset 0 0 0 1px #DADADA}
+/* 06 운전대 판 : 밝은 바탕에 검은 선 */
+html.lt .wl{background:#E8E8E8}
+html.lt .wh path,html.lt .wh circle{stroke:#191919}
+html.lt .wh .fill,html.lt .wh .band{fill:#E8E8E8}
+html.lt .wh .dot,html.lt .wh .ico{fill:#191919}
+html.lt .wh .hd{fill:#191919}

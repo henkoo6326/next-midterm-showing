@@ -478,3 +478,7 @@ em{font-style:normal}
 .totop:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
 @media (max-width:600px){.totop{width:44px;height:44px}.totop svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.totop,.totop.on{transition:none}}
+.xpf{margin-top:var(--gap)}
+.xpf iframe{display:block;width:100%;aspect-ratio:2944/1708;border:0;background:transparent}
+.xpf iframe[style*=height]{aspect-ratio:auto}
+.xpf+.wbx{margin-top:var(--gap)}

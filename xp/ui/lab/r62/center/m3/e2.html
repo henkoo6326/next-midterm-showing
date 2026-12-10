@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r61 · E2 충전 중</title>
+<style>html,body{margin:0;overflow:hidden;background:#000!important}#cv{transform-origin:0 0}</style><link rel="stylesheet" href="shared/c.css">
+<script src="../../../js/next-icons50.js"></script>
+<script src="../../../r9/center/shared/hwy-data.js"></script>
+<script src="../../../r9/center/shared/hwy.js"></script>
+<script src="shared/drive.js"></script>
+<script src="../../../vendor/sangdong-map.js"></script>
+<script src="../../../r9/center/shared/center.js"></script>
+<script src="shared/map.js"></script>
+<script src="shared/optic.js"></script><script src="shared/os.js"></script>
+<script src="shared/north.js"></script><script src="shared/r61geo.js"></script><script src="shared/t0map.js"></script><script src="shared/r61.js"></script>
+</head><body><div id="cv"></div>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'a', G = R61GEO, I = OS.I;
+if (Q.has('fit')) { const f = () => document.getElementById('cv').style.transform = `scale(${innerWidth / 1280})`; addEventListener('resize', f); f(); }
+
+/* 14:21 충전 5분째(예시) : 17 % → 28 %, 40 %까지 5분 · 96 kW. 큰 그림 = NEXT 배터리 아이콘 안이 지금만큼 참, 40 % 자리에 눈금 */
+const bat = (s, f, to) => { const d = window.NEXT50['배터리'], k = s / 48, x0 = 10, x1 = 36, e = x0 + (x1 - x0) * f, t = x0 + (x1 - x0) * to;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="#4A4F55" fill-rule="evenodd"/><path d="M10 18H${e.toFixed(2)}V30H10Z" fill="#F3F5F6"/><path d="M${t.toFixed(2)} 15.5V32.5" stroke="#F3F5F6" stroke-width=".9" stroke-dasharray="1.2 1"/></svg>`; };
+R61.page({ time: '14:21', mid: '3회전 · 충전 중', split: .38,
+  nav: (el, w, h) => R61.NMAP(el, w, h, { route: G.E.slice(G.E.findIndex(q => q[0] === G.EC[0] && q[1] === G.EC[1])), a: G.EC, pins: [{ p: G.EC, ic: '충전', t: '충전소', dx: 76 }, { p: G.E[G.E.length - 1], ic: '도착', t: '205동', dx: 70 }], dim: 1, pad: [150, 90, 130, 90] }),
+  work: (el, w, h) => { el.innerHTML = `<div class="w" style="padding:36px 44px"><div class="h"><span class="g">상동 급속 충전소</span><br>40 %까지 충전해요</div>
+    <div class="big" style="font-size:96px;margin-top:28px">5<span style="font-size:44px;margin-left:8px">분</span></div>
+    ${OS.aux(['28 % → 40 %', '96 kW', '14:26 끝나요'], 'left:44px;bottom:84px')}${OS.aux(['<span class="g">다 되면 205동 앞으로 가요</span>'], 'left:44px;bottom:44px')}</div>
+    <div class="art" style="right:34px;top:96px">${bat(300, .28, .40)}</div>`; } });
+
+</script></body></html>

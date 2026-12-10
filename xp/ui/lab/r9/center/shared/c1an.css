@@ -1,0 +1,38 @@
+/* r9 C1-a 디벨롭(c1a1 ~ c1a4) — 주행 T1에서 「내비 판」이 주인 판
+   위계형 규칙(c1a): 주인 판 하나만 상자 실루엣(한 단 밝은 면 + 밝은 선 3px), 나머지는 반경 12 판 · 카드
+   주행 중 기본 기능 줄은 보이는 판 48(누르는 범위 76 · 피치 100 그대로) */
+.dock { left: 8px; top: 56px; width: 76px; }
+.thin { --plate: 48px; }
+.st { left: 104px; right: 16px; }
+.st .gear { width: 260px; } .st .rt { width: 260px; }
+
+/* 내비 판(주인) */
+.np { left: 92px; top: 56px; width: 1176px; height: 652px; background: #1B1E21; }
+.np .m, .np .z { position: absolute; overflow: hidden; }
+/* 떠 있는 판단 카드(반경 12 · 모티프 없음) */
+.jc { position: absolute; z-index: 8; background: rgba(18,20,22,.95); border-radius: var(--r3); box-shadow: 0 10px 28px rgba(0,0,0,.55), 0 0 0 1px rgba(243,245,246,.06); padding: 20px 24px 22px; }
+.jc .k { font-size: var(--B); line-height: 32px; color: var(--t2); white-space: nowrap; }
+.jc .v { display: flex; align-items: baseline; gap: 6px; }
+.jc .v b { font-size: var(--N); line-height: 60px; font-weight: 600; letter-spacing: -0.04em; }
+.jc .v span { font-size: var(--B); color: var(--t2); }
+.jc .to { font-size: var(--H); line-height: 40px; font-weight: 600; white-space: nowrap; }
+.jc .s { font-size: var(--B); line-height: 32px; color: var(--t2); white-space: nowrap; margin-top: 4px; }
+/* 확대 카드(반경 12) */
+.zc { position: absolute; z-index: 7; border-radius: var(--r3); overflow: hidden; background: #0C0E0F; box-shadow: 0 12px 32px rgba(0,0,0,.6), 0 0 0 1px rgba(243,245,246,.08); }
+.zc .z { inset: 0; }
+/* 판 안 나눔 선 */
+.split { position: absolute; z-index: 6; top: 0; bottom: 0; width: 2px; background: rgba(243,245,246,.12); }
+/* 안내 목록(제네시스 안내리스트 문법) */
+.gl { position: absolute; z-index: 6; padding: 36px 24px 0; }
+.gl h3 { font-size: var(--B); line-height: 32px; font-weight: 600; white-space: nowrap; }
+.gl ul { list-style: none; margin-top: 8px; }
+.gl li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.gl li span { font-size: var(--B); line-height: 32px; color: var(--t2); white-space: nowrap; }
+.gl li b { font-size: var(--B); line-height: 32px; font-weight: 600; white-space: nowrap; }
+.gl li.now span { color: var(--t1); }
+/* 판단 띠(판 위쪽) */
+.band { position: absolute; z-index: 8; left: 0; right: 0; top: 0; height: 96px; display: flex; align-items: center; gap: 16px; padding: 12px 28px 0 28px; background: linear-gradient(#1B1E21 0, #1B1E21 82%, rgba(27,30,33,0) 100%); }
+.band .ic { display: inline-flex; }
+.band b.tN { line-height: 56px; }
+.band .u { font-size: var(--B); color: var(--t2); align-self: flex-end; margin: 0 0 10px -8px; }
+.band .sub { margin-left: auto; color: var(--t2); font-size: var(--B); white-space: nowrap; }

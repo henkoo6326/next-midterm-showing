@@ -1,0 +1,57 @@
+/* r9 C1 변주(c1a ~ c1e) 공통 자리 — r9 c1/t1 · t3 와 같은 뼈대(기본 기능 줄 | 판 34 | 판 66) */
+.dock { left: 8px; top: 56px; width: 76px; }
+.st { left: 104px; right: 16px; }
+.st .gear { width: 260px; } .st .rt { width: 260px; }
+.cv[data-s="T3"] .st .mid { color: var(--t1); font-weight: 600; }
+
+/* T1 */
+.mp { left: 96px; top: 56px; width: 404px; height: 652px; }
+.mp .tb { position: absolute; left: 0; right: 0; top: 0; padding: 40px 24px 0 28px; z-index: 3; }
+.mp .m { position: absolute; left: 0; right: 0; top: 196px; bottom: 0; overflow: hidden; }
+.mp .m::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 72px; background: linear-gradient(var(--pnl), rgba(20,22,24,0)); z-index: 2; }
+.zm { left: 512px; top: 56px; width: 756px; height: 652px; background: #0C0E0F; }
+.zm .z { position: absolute; inset: 0; }
+
+/* T3 */
+.lp { left: 96px; top: 56px; width: 404px; height: 652px; padding: 40px 24px 0 28px; }
+.lp .bt { margin-top: 14px; }
+.lp .ls { margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+.lp .bot { position: absolute; left: 28px; right: 24px; bottom: 22px; }
+.lp .bot .nxs { margin-bottom: 4px; }
+.cv[data-s="T3"] .mp { left: 512px; width: 756px; background: #0E1012; }
+.cv[data-s="T3"] .mp .m { top: 0; overflow: visible; }
+.cv[data-s="T3"] .mp .m::before { display: none; }
+.mp .memo { right: 24px; bottom: 24px; width: 280px; height: 196px; z-index: 7; }
+
+/* 반경 판(실루엣 아닌 판) */
+.rr { border-radius: var(--r3); }
+.rr2 { border-radius: var(--r2); }
+
+/* ↘ 라벨 막대(배송 아이콘 라벨: 오른쪽 아래 한 모서리만 깎음, 깎임 24 = r2 × 3) */
+.lab { display: inline-block; padding: 2px 36px 2px 12px; margin-left: -12px; background: #262A2E; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%); }
+.bt.cut { border-radius: 0; padding-right: 40px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%); }
+
+/* 작은 깎임(r1 4 × 3 = 12, ↗↙ 두 모서리) — 크기 대비형 작은 요소 */
+.sc { border-radius: 0 !important; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+
+/* c 경계형: 화면 틀 안으로 자리 내림 */
+.v-c .st { top: 30px; }
+.v-c .dock { top: 80px; }
+.v-c .mp, .v-c .lp { top: 80px; height: 622px; }
+.v-c .zm { top: 80px; height: 622px; width: 750px; }
+.v-c[data-s="T3"] .mp { width: 750px; }
+.v-c .lp .bot { bottom: 18px; }
+
+/* d 선형: 판 면 없음, 그림은 가장자리를 바탕으로 녹임 */
+.v-d .pn { background: transparent !important; }
+.v-d .mp .m::before { display: none; }
+.v-d .mp .m, .v-d .zm .z { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%), linear-gradient(transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.v-d .zm .z { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 100%), linear-gradient(transparent 0, #000 48px, #000 100%); }
+.v-d[data-s="T3"] .mp .m { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 100%), linear-gradient(transparent 0, #000 56px, #000 100%); }
+.v-d .vig::after { display: none; }
+.v-d .lp .ls { border-top: 0; padding-top: 4px; }
+.v-a .mp .m::before { background: linear-gradient(#1B1E21, rgba(27,30,33,0)); }
+/* b: 판단 숫자 머리 홈 선 자리 — 판 윗변과 겹치지 않게 24 내림 */
+.v-b .lp { padding-top: 68px; }
+.v-b .mp .tb { padding-top: 68px; }
+.v-b[data-s="T1"] .mp .m { top: 224px; }
